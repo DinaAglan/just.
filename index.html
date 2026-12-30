@@ -1811,6 +1811,442 @@ body.is-dragging {
 .conn-row { padding: 6px 10px; gap: 2px; }
 .home-body { padding-bottom: 44px; }
 
+
+/* ===== Round 6 ===== */
+.home-body.home-r6 {
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 8px 16px 56px;
+}
+
+/* Top unsorted oval (Dina's sketch) */
+.unsorted-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.unsorted-pill {
+  width: 100%;
+  max-width: 240px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color .15s, background .15s, transform .15s, max-width .15s, border-radius .15s;
+}
+.unsorted-pill.expanded {
+  max-width: 100%;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.unsorted-pill.drop-ready {
+  border-style: dashed;
+}
+.unsorted-pill.drop-over {
+  border-style: solid;
+  border-width: 2px;
+  background: var(--surface-2);
+  transform: scale(1.02);
+}
+.unsorted-pill-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Home continue button under input */
+.home-continue-row {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+.home-continue-btn {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+/* Venn circles: help me to figure it out ∩ I'm going to actually do it */
+.venn-section {
+  width: 100%;
+  padding: 4px 0;
+}
+.venn-wrap {
+  position: relative;
+  width: 100%;
+  height: 168px;
+  user-select: none;
+}
+.venn-circle {
+  position: absolute;
+  top: 2px;
+  width: 65%;
+  height: 162px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  transition: background .15s, border-width .15s, transform .15s;
+  z-index: 1;
+}
+.venn-circle:hover {
+  background: rgba(17, 17, 17, 0.03);
+}
+.venn-left {
+  left: 0;
+  justify-content: flex-start;
+  padding: 16px 45% 16px 22px;
+  text-align: left;
+}
+.venn-right {
+  right: 0;
+  justify-content: flex-end;
+  padding: 16px 22px 16px 45%;
+  text-align: right;
+}
+.venn-circle.drop-ready {
+  border-style: dashed;
+}
+.venn-circle.drop-over {
+  border-style: solid;
+  border-width: 2px;
+  background: rgba(17, 17, 17, 0.08);
+  z-index: 2;
+}
+.venn-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 100%;
+}
+.venn-inner-right {
+  align-items: flex-end;
+}
+.venn-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.venn-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.venn-overlap {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  width: 30%;
+  min-width: 102px;
+  max-width: 136px;
+  height: 132px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 6px 4px;
+  border-radius: 44%;
+  background: transparent;
+  transition: background .15s;
+}
+.venn-overlap:hover {
+  background: rgba(17, 17, 17, 0.06);
+}
+.venn-overlap-label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.venn-overlap-meta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.venn-overlap-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.venn-overlap .hint-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  margin: -4px -6px -4px 0;
+}
+
+/* Home below-circles sections: Pick up where you left off & Your next steps */
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.home-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+.home-resume-row {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 2px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.home-resume-thought {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.home-resume-meta {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.home-next-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.task-check-btn {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  margin-top: 1px;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.task-check-btn.checked {
+  background: var(--ink);
+  color: #fff;
+}
+.home-next-open {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.home-next-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.home-next-thought {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.25;
+}
+
+/* What would help right now? screen */
+.wwh-quote {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  padding: 4px 0 6px;
+}
+.wwh-heading {
+  font-size: 15px;
+  color: var(--ink-2);
+  margin-bottom: 2px;
+}
+.wwh-choice {
+  appearance: none;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.wwh-choice:hover {
+  border-color: var(--ink);
+  background: var(--surface-2);
+}
+.wwh-choice-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wwh-arrow {
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+/* Difficulty picker & I'm not sure */
+.diff-heading {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.diff-choice, .diff-not-sure {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+}
+.diff-not-sure {
+  border-style: dashed;
+}
+.not-sure-list {
+  padding-left: 8px;
+  border-left: 2px solid var(--line);
+}
+
+/* Tool header Save & exit, Step n of N, Before -> Now, 2-row primary bar */
+.header-text-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.header-text-btn:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.tool-progress-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+.tool-step-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.before-now-card {
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fff;
+}
+.before-now-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.before-now-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  border-top: 1px solid var(--surface-2);
+  padding-top: 6px;
+}
+.before-now-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.before-now-label {
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+.before-now-val {
+  color: var(--ink);
+  font-weight: 500;
+  text-align: right;
+}
+
+.primary-bar.primary-bar-tool {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.primary-bar-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.primary-bar-sub .btn {
+  padding: 4px 6px;
+  min-height: 32px;
+  font-size: 13px;
+}
+.primary-bar-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.primary-bar-main #tool-skip {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.primary-bar-main .primary-action {
+  flex: 1;
+}
+
   </style>
 </head>
 <body>
@@ -1854,6 +2290,9 @@ window.JUST_HINTS = {
   unsorted: { info: "[hint text needed]" },
   figure_it_out: { info: "[hint text needed]" },
   to_actually_do: { info: "[hint text needed]" },
+  from_thought_to_action: {
+    info: "The more you connect what's on your mind with the actions in your reality, the more productive it gets.",
+  },
   settled: { info: "[hint text needed]" },
   need_help: { info: "[hint text needed]" },
   stuck_entry: { info: "[hint text needed]" },
@@ -2037,8 +2476,9 @@ window.JUST_TOOLS = [
   {
     id: "solution",
     title: "looking for a solution",
+    difficultyPrompt: "I can't make a decision",
     sub: "Explore your options and make a plan.",
-    stepsCount: 3,
+    stepsCount: 4,
     hintKey: "tool_solution",
     stuckAllowed: true,
     stuckOrder: 1,
@@ -2050,8 +2490,9 @@ window.JUST_TOOLS = [
   {
     id: "demands",
     title: "demands on myself, others or life",
+    difficultyPrompt: "I'm putting pressure on myself",
     sub: "Reconsider expectations that put pressure on you or others.",
-    stepsCount: 8,
+    stepsCount: 10,
     hintKey: "tool_demands",
     stuckAllowed: true,
     stuckOrder: 2,
@@ -2063,8 +2504,9 @@ window.JUST_TOOLS = [
   {
     id: "worries",
     title: "worries & fears",
+    difficultyPrompt: "I'm afraid of what might happen",
     sub: "Prepare for possible outcomes and learn to cope with uncertainty.",
-    stepsCount: 4,
+    stepsCount: 7,
     hintKey: "tool_worries",
     stuckAllowed: true,
     stuckOrder: 3,
@@ -2076,6 +2518,7 @@ window.JUST_TOOLS = [
   {
     id: "upset",
     title: "upset about something that happened",
+    difficultyPrompt: "Something happened that upset me",
     sub: "Look at what happened from another perspective.",
     stepsCount: 7,
     hintKey: "tool_upset",
@@ -3092,8 +3535,8 @@ const MIC_ENABLED = false;
 
 
 /* === home.js === */
-// Home screen: single-line growing input, 1st-open wiggle, real touch+mouse drag,
-// distinct open-section vs move-draft actions, 2-action unsorted pile, dedicated insights row.
+// Home screen (Round 6): Dina's sketch (unsorted oval, what's on your mind, Venn circles + overlap),
+// What would help right now? flow, Pick up where you left off, Your next steps, real touch+mouse drag.
 (function () {
   let draftText = (() => { try { return localStorage.getItem("just_home_draft") || ""; } catch (_) { return ""; } })();
   function persistDraft() { try { localStorage.setItem("just_home_draft", draftText); } catch (_) {} }
@@ -3101,16 +3544,24 @@ const MIC_ENABLED = false;
   let wiggleChecked = false;
   let doWiggleNow = false;
 
-  function routeDraft(zone) {
+  const LABEL_FO = "help me to figure it out";
+  const LABEL_TODO = "I'm going to actually do it";
+
+  function routeDraft(zone, openAfter = false) {
     const clean = draftText.trim();
     if (!clean) return;
     const Store = window.JustStore;
     const st = Store.get();
-    Store.pushUndo("Moved to " + (zone === "fo" ? "figure it out" : zone === "todo" ? "to actually do" : "unsorted"));
+    Store.pushUndo("Moved to " + (zone === "fo" ? LABEL_FO : zone === "todo" ? LABEL_TODO : "unsorted"));
+    let createdThoughtId = null;
+    let createdTaskId = null;
+
     if (zone === "todo") {
       // Keep the source entry once, linked to the new task (MVP 1 rev 18 §2: the source is never lost)
       const thId = Store.uid("th");
       const tkId = Store.uid("tk");
+      createdThoughtId = thId;
+      createdTaskId = tkId;
       st.thoughts.unshift({
         id: thId,
         text: clean,
@@ -3139,8 +3590,10 @@ const MIC_ENABLED = false;
         howDidItGo: ""
       });
     } else {
+      const thId = Store.uid("th");
+      createdThoughtId = thId;
       st.thoughts.unshift({
-        id: Store.uid("th"),
+        id: thId,
         text: clean,
         zone: zone === "fo" ? "fo" : "unsorted",
         settled: false,
@@ -3154,7 +3607,14 @@ const MIC_ENABLED = false;
     draftText = "";
     persistDraft();
     Store.save();
-    window.JustApp.render();
+
+    if (openAfter && zone === "fo" && createdThoughtId) {
+      window.JustApp.go({ name: "fo_detail", id: createdThoughtId });
+    } else if (openAfter && zone === "todo" && createdTaskId) {
+      window.JustApp.go({ name: "todo_detail", id: createdTaskId });
+    } else {
+      window.JustApp.go({ name: "home" });
+    }
   }
 
   function moveUnsortedItem(thoughtId, targetZone) {
@@ -3163,11 +3623,10 @@ const MIC_ENABLED = false;
     const idx = st.thoughts.findIndex(t => t.id === thoughtId);
     if (idx === -1) return;
     const th = st.thoughts[idx];
-    Store.pushUndo("Moved to " + (targetZone === "fo" ? "figure it out" : "to actually do"));
+    Store.pushUndo("Moved to " + (targetZone === "fo" ? LABEL_FO : LABEL_TODO));
     if (targetZone === "fo") {
       th.zone = "fo";
     } else if (targetZone === "todo") {
-      // Keep the source entry (zone "todo" = directed to a task), link it to the new task
       const tkId = Store.uid("tk");
       th.zone = "todo";
       if (!th.linkedTaskIds.includes(tkId)) th.linkedTaskIds.push(tkId);
@@ -3196,35 +3655,46 @@ const MIC_ENABLED = false;
     return st.thoughts.reduce((sum, t) => sum + (t.insights ? t.insights.length : 0), 0);
   }
 
-  function connectionsHtml(st) {
-    const UI = window.JustUI;
-    const Store = window.JustStore;
-    const rows = [];
+  function getLinkedPairs(st) {
+    const pairs = [];
     st.thoughts.forEach(th => {
-      const tasks = (th.linkedTaskIds || []).map(id => st.tasks.find(t => t.id === id)).filter(t => t && !t.letGo);
-      const ins = (th.insights || []).slice().sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-      if (!tasks.length && !ins.length) return;
-      const last = ins.length ? ins[ins.length - 1] : null;
-      rows.push(`
-        <div class="conn-row">
-          <button type="button" class="conn-thought" data-conn-fo="${UI.esc(th.id)}">${UI.esc(th.text)}</button>
-          ${last ? `
-            <button type="button" class="conn-insight" data-conn-fo="${UI.esc(th.id)}">
-              <span class="conn-arrow" aria-hidden="true">→</span>
-              <span class="conn-insight-label">keep in mind${ins.length > 1 ? " · " + ins.length : ""}</span>
-              <span class="conn-insight-text">${UI.esc(last.text)}</span>
-            </button>` : ""}
-          ${tasks.map(tk => `
-            <button type="button" class="conn-task" data-conn-task="${UI.esc(tk.id)}">
-              <span class="conn-arrow" aria-hidden="true">⇄</span>
-              <span class="conn-task-text">${tk.done ? "✓ " : ""}${UI.esc(tk.text)}</span>
-              ${(tk.expected || tk.actual) ? `<span class="conn-ea"><span>expected: ${UI.esc(tk.expected || "—")}</span><span>actual: ${UI.esc(tk.actual || "—")}${Store.isTaskStuck(tk) ? " · " + Store.daysSince(tk.dueDate ? tk.dueDate + "T00:00:00" : tk.createdAt) + "d" : ""}</span></span>` : ""}
-            </button>`).join("")}
-        </div>`);
+      const tasks = (th.linkedTaskIds || [])
+        .map(id => st.tasks.find(t => t.id === id))
+        .filter(t => t && !t.letGo);
+      tasks.forEach(tk => {
+        const ins = (th.insights || []).slice().sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+        pairs.push({
+          thought: th,
+          task: tk,
+          lastInsight: ins.length ? ins[ins.length - 1] : null,
+          insightCount: ins.length
+        });
+      });
     });
-    // tasks without a stored source thought are not shown here
-    if (!rows.length) return "";
-    return `<section class="home-connections" aria-label="linked thoughts, keep in mind and tasks">${rows.join("")}</section>`;
+    return pairs;
+  }
+
+  function getUnfinishedRuns(st) {
+    const list = [];
+    st.thoughts.forEach(th => {
+      if (th.settled) return;
+      (th.toolRuns || []).forEach(run => {
+        if (run.finished) return;
+        const tool = window.JUST_TOOLS.find(t => t.id === run.toolId);
+        if (!tool) return;
+        const total = tool.stepsCount + 1;
+        const stepIdx = Math.max(0, Math.min(run.lastStep || 0, total - 1));
+        list.push({
+          thought: th,
+          run,
+          tool,
+          stepNum: stepIdx + 1,
+          total
+        });
+      });
+    });
+    list.sort((a, b) => new Date(b.run.createdAt) - new Date(a.run.createdAt));
+    return list;
   }
 
   function render() {
@@ -3238,17 +3708,18 @@ const MIC_ENABLED = false;
     const unsortedItems = st.thoughts.filter(t => t.zone === "unsorted" && !t.settled);
     const activeFo = st.thoughts.filter(t => t.zone === "fo" && !t.settled);
     const activeTasks = st.tasks.filter(t => !t.done && !t.letGo);
-    const linkedCount = st.thoughts.filter(t => t.zone === "fo" && !t.settled && t.linkedTaskIds.some(id => activeTasks.some(tk => tk.id === id))).length;
+    const linkedPairs = getLinkedPairs(st);
+    const unfinishedRuns = getUnfinishedRuns(st);
     const totalInsights = countAllInsights(st);
     const hasDraft = draftText.trim().length > 0;
 
     return `
       ${UI.headerHtml({ title: "", backRoute: "", hintKey: "screen_home" })}
-      <main class="home-body">
-        <!-- TOP ZONE: unsorted -->
-        <div>
-          <div class="zone-card ${hasDraft ? "drop-ready" : ""}" data-drop-zone="unsorted" id="zone-unsorted">
-            <div class="zone-top">
+      <main class="home-body home-r6">
+        <!-- TOP: unsorted oval (Dina's sketch) -->
+        <div class="unsorted-wrap">
+          <div class="unsorted-pill ${hasDraft ? "drop-ready" : ""} ${unsortedExpanded ? "expanded" : ""}" data-drop-zone="unsorted" id="zone-unsorted">
+            <div class="unsorted-pill-head">
               <span class="zone-name">
                 unsorted <span class="zone-count">(${unsortedItems.length})</span>
                 ${UI.hintBtn("unsorted", "unsorted")}
@@ -3263,8 +3734,8 @@ const MIC_ENABLED = false;
                     <div class="thought-chip" data-drag-thought="${UI.esc(item.id)}">
                       <span class="thought-chip-text">${UI.esc(item.text)}</span>
                       <div class="chip-actions">
-                        <button type="button" class="btn btn-sm" data-move-id="${UI.esc(item.id)}" data-move-to="fo">↙ figure it out</button>
-                        <button type="button" class="btn btn-sm" data-move-id="${UI.esc(item.id)}" data-move-to="todo">↘ to actually do</button>
+                        <button type="button" class="btn btn-sm" data-move-id="${UI.esc(item.id)}" data-move-to="fo">↙ ${LABEL_FO}</button>
+                        <button type="button" class="btn btn-sm" data-move-id="${UI.esc(item.id)}" data-move-to="todo">↘ ${LABEL_TODO}</button>
                       </div>
                     </div>
                   `).join("")}
@@ -3273,14 +3744,10 @@ const MIC_ENABLED = false;
           </div>
         </div>
 
-        <!-- CENTER: single-line growing input -->
+        <!-- CENTER: what's on your mind -->
         <section class="capture-stage">
-          <div class="drag-arrow-row ${hasDraft ? "visible" : ""}" id="drag-arrow-top">
-            <span class="arrow-pulse-up">↑</span> <span>drag</span>
-          </div>
-
           <div class="capture-line-wrap ${hasDraft ? "as-chip" : ""} ${doWiggleNow ? "wiggle-once" : ""}" id="capture-wrap">
-            ${hasDraft ? `<span class="drag-grip" id="draft-grip" title="Drag to a zone" aria-label="Drag to a zone">⋮⋮</span>` : ""}
+            ${hasDraft ? `<span class="drag-grip" id="draft-grip" title="Drag to a circle or unsorted" aria-label="Drag to a circle or unsorted">⋮⋮</span>` : ""}
             <textarea
               id="home-input"
               class="capture-textarea"
@@ -3292,57 +3759,77 @@ const MIC_ENABLED = false;
           </div>
 
           ${hasDraft ? `
-            <div class="draft-move-bar" id="draft-move-bar" aria-label="Move entry">
-              <button type="button" class="draft-move-btn" data-route-draft="unsorted">↑ unsorted</button>
-              <button type="button" class="draft-move-btn" data-route-draft="fo">↙ figure it out</button>
-              <button type="button" class="draft-move-btn" data-route-draft="todo">↘ to actually do</button>
-            </div>
-          ` : `
-            <div class="drag-arrow-row bottom-arrows" id="drag-arrow-bottom">
-              <span><span class="arrow-pulse-dl">↙</span> drag</span>
-              <span>drag <span class="arrow-pulse-dr">↘</span></span>
-            </div>
-          `}
-        </section>
-
-        <!-- BOTTOM CONNECTED PAIR: figure it out ⇄ to actually do + separate uncluttered insights row -->
-        <div class="bottom-pair-wrap">
-          ${linkedCount > 0 && !connectionsHtml(st) ? `
-            <div class="link-thread" aria-label="Linked thoughts and tasks">
-              <span class="link-thread-line"></span>
-              <span>${linkedCount} linked ⇄</span>
-              <span class="link-thread-line"></span>
+            <div class="home-continue-row">
+              <button type="button" class="btn btn-primary home-continue-btn" id="home-continue-btn">continue →</button>
             </div>
           ` : ""}
-          <div class="bottom-pair">
-            <div class="zone-card ${hasDraft ? "drop-ready" : ""}" data-drop-zone="fo" id="zone-fo">
-              <div class="zone-top">
-                <span class="zone-name">figure it out</span>
-                ${UI.hintBtn("figure_it_out", "figure it out")}
-              </div>
-              <div class="row-between" style="margin-top:6px;">
-                <span class="zone-count">${activeFo.length}</span>
-                <span class="zone-open">open ›</span>
+        </section>
+
+        <!-- VENN CIRCLES: help me to figure it out ∩ I'm going to actually do it -->
+        <section class="venn-section" aria-label="help me to figure it out and I'm going to actually do it">
+          <div class="venn-wrap" id="venn-wrap">
+            <div class="venn-circle venn-left ${hasDraft ? "drop-ready" : ""}" data-drop-zone="fo" id="zone-fo" role="button" tabindex="0">
+              <div class="venn-inner venn-inner-left">
+                <span class="venn-label">${LABEL_FO}</span>
+                <span class="venn-count">${activeFo.length}</span>
               </div>
             </div>
 
-            <div class="pair-arrows" aria-hidden="true">⇄</div>
+            <div class="venn-circle venn-right ${hasDraft ? "drop-ready" : ""}" data-drop-zone="todo" id="zone-todo" role="button" tabindex="0">
+              <div class="venn-inner venn-inner-right">
+                <span class="venn-label">${LABEL_TODO}</span>
+                <span class="venn-count">${activeTasks.length}</span>
+              </div>
+            </div>
 
-            <div class="zone-card ${hasDraft ? "drop-ready" : ""}" data-drop-zone="todo" id="zone-todo">
-              <div class="zone-top">
-                <span class="zone-name">to actually do</span>
-                ${UI.hintBtn("to_actually_do", "to actually do")}
-              </div>
-              <div class="row-between" style="margin-top:6px;">
-                <span class="zone-count">${activeTasks.length}</span>
-                <span class="zone-open">open ›</span>
-              </div>
+            <div class="venn-overlap" id="zone-linked" role="button" tabindex="0" aria-label="from thought to action (${linkedPairs.length})">
+              <span class="venn-overlap-label">from thought to action</span>
+              <span class="venn-overlap-meta">
+                <span class="venn-overlap-count">${linkedPairs.length}</span>
+                ${UI.hintBtn("from_thought_to_action", "from thought to action")}
+              </span>
             </div>
           </div>
+        </section>
 
-        <!-- ROUND 5: visible links between thoughts, understanding and tasks -->
-        ${connectionsHtml(st)}
+        <!-- BELOW CIRCLES: Pick up where you left off (hidden when empty) -->
+        ${unfinishedRuns.length > 0 ? `
+          <section class="home-section" aria-label="Pick up where you left off">
+            <div class="section-label draft-copy">Pick up where you left off</div>
+            <div class="home-list">
+              ${unfinishedRuns.map(item => `
+                <button type="button" class="home-resume-row" data-home-resume-th="${UI.esc(item.thought.id)}" data-home-resume-tool="${UI.esc(item.tool.id)}" data-home-resume-run="${UI.esc(item.run.id)}" data-home-resume-step="${item.stepNum - 1}">
+                  <span class="home-resume-thought">${UI.esc(item.thought.text)}</span>
+                  <span class="home-resume-meta">Step ${item.stepNum} of ${item.total} · continue →</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        ` : ""}
 
+        <!-- BELOW CIRCLES: Your next steps (hidden when empty) -->
+        ${activeTasks.length > 0 ? `
+          <section class="home-section" aria-label="Your next steps">
+            <div class="section-label draft-copy">Your next steps</div>
+            <div class="home-list">
+              ${activeTasks.map(tk => {
+                const srcTh = st.thoughts.find(t => (tk.linkedThoughtIds || []).includes(t.id));
+                return `
+                  <div class="home-next-row">
+                    <button type="button" class="task-check-btn ${tk.done ? "checked" : ""}" data-home-check-task="${UI.esc(tk.id)}" aria-label="Complete ${UI.esc(tk.text)}">${tk.done ? "✓" : ""}</button>
+                    <button type="button" class="home-next-open" data-home-open-task="${UI.esc(tk.id)}">
+                      <span class="home-next-text">${UI.esc(tk.text)}</span>
+                      ${srcTh ? `<span class="home-next-thought">${UI.esc(srcTh.text)}</span>` : ""}
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        ` : ""}
+
+        <!-- Compact insights access (hidden when empty) -->
+        ${totalInsights > 0 ? `
           <div class="home-insights-row" id="zone-insights" role="button" tabindex="0">
             <span class="zone-name">
               insights <span class="zone-count">(${totalInsights})</span>
@@ -3350,9 +3837,110 @@ const MIC_ENABLED = false;
             </span>
             <span class="zone-open">open ›</span>
           </div>
+        ` : ""}
+      </main>
+    `;
+  }
+
+  // Screen: "What would help right now?" after writing on Home and tapping continue
+  function renderWhatWouldHelp() {
+    const UI = window.JustUI;
+    const clean = draftText.trim();
+    if (!clean) {
+      return `
+        ${UI.headerHtml({ title: "", backRoute: "home", hintKey: "screen_home" })}
+        <main class="screen-body">
+          <div class="meta-date">Nothing written yet.</div>
+          <button type="button" class="btn btn-primary" data-nav="home">← back</button>
+        </main>
+      `;
+    }
+    return `
+      ${UI.headerHtml({ title: "", backRoute: "home", hintKey: "screen_home" })}
+      <main class="screen-body">
+        <div class="wwh-quote">“${UI.esc(clean)}”</div>
+        <div class="wwh-heading draft-copy">What would help right now?</div>
+        <div class="stack-sm">
+          <button type="button" class="wwh-choice" data-wwh-pick="fo">
+            <span class="wwh-choice-main">
+              <strong>${LABEL_FO}</strong>
+            </span>
+            <span class="wwh-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="wwh-choice" data-wwh-pick="todo">
+            <span class="wwh-choice-main">
+              <strong>${LABEL_TODO}</strong>
+            </span>
+            <span class="wwh-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="wwh-choice" data-wwh-pick="unsorted">
+            <span class="wwh-choice-main">
+              <strong class="draft-copy">save for later</strong>
+              <span class="meta-date">unsorted</span>
+            </span>
+            <span class="wwh-arrow" aria-hidden="true">→</span>
+          </button>
         </div>
       </main>
     `;
+  }
+
+  function bindWhatWouldHelp(root) {
+    root.querySelectorAll("[data-wwh-pick]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const zone = btn.getAttribute("data-wwh-pick");
+        routeDraft(zone, true);
+      });
+    });
+  }
+
+  // Screen: "from thought to action" overlap — linked thought ⇄ task pairs with expected / actual & keep in mind
+  function renderLinkedList() {
+    const UI = window.JustUI;
+    const Store = window.JustStore;
+    const st = Store.get();
+    const pairs = getLinkedPairs(st);
+
+    return `
+      ${UI.headerHtml({ title: "from thought to action", backRoute: "home", hintKey: "from_thought_to_action" })}
+      <main class="screen-body">
+        ${pairs.length === 0
+          ? `<div class="meta-date">No linked thought and task pairs yet.</div>`
+          : `<div class="home-connections">
+              ${pairs.map(p => `
+                <div class="conn-row">
+                  <button type="button" class="conn-thought" data-conn-fo="${UI.esc(p.thought.id)}">${UI.esc(p.thought.text)}</button>
+                  ${p.lastInsight ? `
+                    <button type="button" class="conn-insight" data-conn-fo="${UI.esc(p.thought.id)}">
+                      <span class="conn-arrow" aria-hidden="true">→</span>
+                      <span class="conn-insight-label">keep in mind${p.insightCount > 1 ? " · " + p.insightCount : ""}</span>
+                      <span class="conn-insight-text">${UI.esc(p.lastInsight.text)}</span>
+                    </button>` : ""}
+                  <button type="button" class="conn-task" data-conn-task="${UI.esc(p.task.id)}">
+                    <span class="conn-arrow" aria-hidden="true">⇄</span>
+                    <span class="conn-task-text">${p.task.done ? "✓ " : ""}${UI.esc(p.task.text)}</span>
+                    ${(p.task.expected || p.task.actual) ? `<span class="conn-ea"><span>expected: ${UI.esc(p.task.expected || "—")}</span><span>actual: ${UI.esc(p.task.actual || "—")}${Store.isTaskStuck(p.task) ? " · " + Store.daysSince(p.task.dueDate ? p.task.dueDate + "T00:00:00" : p.task.createdAt) + "d" : ""}</span></span>` : ""}
+                  </button>
+                </div>
+              `).join("")}
+            </div>`}
+      </main>
+    `;
+  }
+
+  function bindLinkedList(root) {
+    root.querySelectorAll("[data-conn-fo]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.JustApp.go({ name: "fo_detail", id: btn.getAttribute("data-conn-fo") });
+      });
+    });
+    root.querySelectorAll("[data-conn-task]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.JustApp.go({ name: "todo_detail", id: btn.getAttribute("data-conn-task") });
+      });
+    });
   }
 
   // Real pointer drag for both touch (long-press or immediate handle) and mouse
@@ -3360,7 +3948,7 @@ const MIC_ENABLED = false;
     document.body.classList.add("is-dragging");
     const ghost = document.createElement("div");
     ghost.className = "drag-ghost";
-    ghost.textContent = label.length > 48 ? label.slice(0, 48) + "…" : label;
+    ghost.textContent = label.length > 36 ? label.slice(0, 36) + "…" : label;
     ghost.style.left = startEvent.clientX + "px";
     ghost.style.top = startEvent.clientY + "px";
     document.body.appendChild(ghost);
@@ -3368,10 +3956,16 @@ const MIC_ENABLED = false;
     const zones = Array.from(document.querySelectorAll("[data-drop-zone]")).filter(z =>
       !allowedZones || allowedZones.includes(z.getAttribute("data-drop-zone"))
     );
+    const overlapEl = document.getElementById("zone-linked");
     zones.forEach(z => z.classList.add("drop-active"));
     let hoveredZone = null;
 
     function hitZone(x, y) {
+      // You cannot drop items into the overlap ("from thought to action")
+      if (overlapEl) {
+        const or = overlapEl.getBoundingClientRect();
+        if (x >= or.left && x <= or.right && y >= or.top && y <= or.bottom) return null;
+      }
       for (const z of zones) {
         const r = z.getBoundingClientRect();
         if (x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8) return z;
@@ -3419,7 +4013,6 @@ const MIC_ENABLED = false;
     window.addEventListener("touchmove", onTouchMove, { passive: false });
   }
 
-  // Attach drag that works immediately on handles (touch+mouse) or via long-press (touch) / move threshold (mouse) on chips
   function attachDraggable(el, { immediate = false, getLabel, allowedZones, onDrop }) {
     el.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button, textarea, input")) return;
@@ -3456,7 +4049,6 @@ const MIC_ENABLED = false;
       function checkMove(ev) {
         const dist = Math.hypot(ev.clientX - startX, ev.clientY - startY);
         if (isTouch) {
-          // If finger moves before long-press completes, cancel so scrolling still works
           if (dist > 10) cancelPending();
         } else if (dist > 6) {
           startNow(ev);
@@ -3474,6 +4066,7 @@ const MIC_ENABLED = false;
 
   function bind(root) {
     const UI = window.JustUI;
+    const Store = window.JustStore;
     doWiggleNow = false;
 
     const input = root.querySelector("#home-input");
@@ -3497,6 +4090,12 @@ const MIC_ENABLED = false;
       });
     }
 
+    // Continue -> What would help right now?
+    root.querySelector("#home-continue-btn")?.addEventListener("click", () => {
+      if (!draftText.trim()) return;
+      window.JustApp.go({ name: "what_would_help" });
+    });
+
     // Drag draft chip via grip handle (immediate on touch & mouse)
     const draftGrip = root.querySelector("#draft-grip");
     if (draftGrip) {
@@ -3504,19 +4103,11 @@ const MIC_ENABLED = false;
         immediate: true,
         getLabel: () => draftText.trim(),
         allowedZones: ["unsorted", "fo", "todo"],
-        onDrop: (zone) => routeDraft(zone)
+        onDrop: (zone) => routeDraft(zone, false)
       });
     }
 
-    // Explicit move buttons next to the input (distinct from opening zones)
-    root.querySelectorAll("[data-route-draft]").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        routeDraft(btn.getAttribute("data-route-draft"));
-      });
-    });
-
-    // Drag unsorted chips (long-press on touch, drag on mouse — no extra 3rd button)
+    // Drag unsorted chips (long-press on touch, drag on mouse)
     root.querySelectorAll("[data-drag-thought]").forEach(chip => {
       const id = chip.getAttribute("data-drag-thought");
       const text = chip.querySelector(".thought-chip-text")?.textContent || "";
@@ -3528,7 +4119,7 @@ const MIC_ENABLED = false;
       });
     });
 
-    // 2 actions per unsorted item: figure it out / to actually do
+    // 2 actions per unsorted item
     root.querySelectorAll("[data-move-id]").forEach(btn => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -3536,43 +4127,82 @@ const MIC_ENABLED = false;
       });
     });
 
-    root.querySelectorAll("[data-conn-fo]").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        window.JustApp.go({ name: "fo_detail", id: btn.getAttribute("data-conn-fo") });
-      });
-    });
-    root.querySelectorAll("[data-conn-task]").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        window.JustApp.go({ name: "todo_detail", id: btn.getAttribute("data-conn-task") });
-      });
-    });
-
-    // Zone taps ALWAYS OPEN the section and KEEP any unfinished draft in the input
+    // Unsorted pill toggle
     root.querySelector("#zone-unsorted")?.addEventListener("click", (e) => {
       if (e.target.closest("button") || e.target.closest("#unsorted-pile")) return;
       unsortedExpanded = !unsortedExpanded;
       window.JustApp.render();
     });
 
+    // Left circle -> help me to figure it out list
     root.querySelector("#zone-fo")?.addEventListener("click", (e) => {
       if (e.target.closest("button")) return;
       window.JustApp.go({ name: "fo_list" });
     });
 
+    // Right circle -> I'm going to actually do it list
     root.querySelector("#zone-todo")?.addEventListener("click", (e) => {
       if (e.target.closest("button")) return;
       window.JustApp.go({ name: "todo_list" });
     });
 
+    // Overlap -> from thought to action linked pairs list
+    root.querySelector("#zone-linked")?.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      window.JustApp.go({ name: "linked_list" });
+    });
+
+    // Pick up where you left off
+    root.querySelectorAll("[data-home-resume-run]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        window.JustApp.go({
+          name: "tool_run",
+          thoughtId: btn.getAttribute("data-home-resume-th"),
+          toolId: btn.getAttribute("data-home-resume-tool"),
+          runId: btn.getAttribute("data-home-resume-run"),
+          step: Number(btn.getAttribute("data-home-resume-step") || 0),
+          fromTaskId: null
+        });
+      });
+    });
+
+    // Your next steps: complete checkbox (checkmark, no strikethrough, Undo)
+    root.querySelectorAll("[data-home-check-task]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute("data-home-check-task");
+        const st = Store.get();
+        const tk = st.tasks.find(t => t.id === id);
+        if (!tk) return;
+        Store.pushUndo(tk.done ? "Marked not done" : "Marked done");
+        tk.done = !tk.done;
+        Store.save();
+        window.JustApp.render();
+      });
+    });
+
+    // Your next steps: open task detail
+    root.querySelectorAll("[data-home-open-task]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        window.JustApp.go({ name: "todo_detail", id: btn.getAttribute("data-home-open-task") });
+      });
+    });
+
+    // Insights row
     root.querySelector("#zone-insights")?.addEventListener("click", (e) => {
       if (e.target.closest("button")) return;
       window.JustApp.go({ name: "insights_list" });
     });
   }
 
-  window.JustHome = { render, bind };
+  window.JustHome = {
+    render,
+    bind,
+    renderWhatWouldHelp,
+    bindWhatWouldHelp,
+    renderLinkedList,
+    bindLinkedList
+  };
 })();
 
 
@@ -3585,6 +4215,7 @@ const MIC_ENABLED = false;
   let addInsightOpen = false;
   let settlePanelOpen = false;
   let needHelpOpen = false;
+  let notSureOpen = false;
   let settleInsightDraft = "";
   let settleRemindDraft = false;
   let freeInsightDraft = "";
@@ -3612,7 +4243,7 @@ const MIC_ENABLED = false;
     const settled = st.thoughts.filter(t => t.zone === "fo" && t.settled);
 
     return `
-      ${UI.headerHtml({ title: "figure it out", backRoute: "home", hintKey: "screen_fo_list" })}
+      ${UI.headerHtml({ title: "help me to figure it out", backRoute: "home", hintKey: "screen_fo_list" })}
       <main class="screen-body">
         <div class="stack">
           ${active.length === 0
@@ -3737,7 +4368,7 @@ const MIC_ENABLED = false;
     );
 
     return `
-      ${UI.headerHtml({ title: "figure it out", backRoute: "fo_list", hintKey: "screen_fo_detail" })}
+      ${UI.headerHtml({ title: "help me to figure it out", backRoute: "fo_list", hintKey: "screen_fo_detail" })}
       <main class="screen-body">
         <!-- Original thought shown ONCE -->
         <div>
@@ -3805,15 +4436,35 @@ const MIC_ENABLED = false;
           ${needHelpOpen ? `
             <div class="need-help-inline stack-sm" id="need-help-inline">
               <div class="meta-date">We have tools that may help you figure out what's on your mind.</div>
-              ${window.JUST_TOOLS.slice().map(tool => {
+              <div class="diff-heading draft-copy">What's making this difficult?</div>
+              ${["solution", "worries", "demands", "upset"].map(id => window.JUST_TOOLS.find(t => t.id === id)).filter(Boolean).map(tool => {
                 const prevRuns = th.toolRuns.filter(r => r.toolId === tool.id);
                 return `
-                  <button type="button" class="need-help-tool" data-inline-tool="${UI.esc(tool.id)}">
-                    <span class="row-between"><strong>${UI.esc(tool.title)}</strong><span class="meta-date">${tool.stepsCount} steps ›</span></span>
-                    <span class="meta-date">${UI.esc(tool.sub)}</span>
+                  <button type="button" class="need-help-tool diff-choice" data-inline-tool="${UI.esc(tool.id)}">
+                    <span class="row-between"><strong class="draft-copy">${UI.esc(tool.difficultyPrompt)}</strong><span class="meta-date">›</span></span>
+                    <span class="meta-date">${UI.esc(tool.title)} · ${tool.stepsCount + 1} steps</span>
                     ${prevRuns.length ? `<span class="meta-date" style="color:var(--ink);">${prevRuns.length} earlier pass(es) · continues where you left off ›</span>` : ""}
                   </button>`;
               }).join("")}
+              <button type="button" class="need-help-tool diff-not-sure" id="fo-not-sure-btn" aria-expanded="${notSureOpen}">
+                <span class="row-between"><strong class="draft-copy">I'm not sure</strong><span class="meta-date">${notSureOpen ? "▴" : "▾"}</span></span>
+              </button>
+              ${notSureOpen ? `
+                <div class="stack-sm not-sure-list" id="fo-not-sure-list">
+                  ${window.JUST_TOOLS.slice().map(tool => {
+                    const prevRuns = th.toolRuns.filter(r => r.toolId === tool.id);
+                    return `
+                      <div class="need-help-tool" data-inline-tool="${UI.esc(tool.id)}" role="button" tabindex="0">
+                        <div class="row-between">
+                          <strong>${UI.esc(tool.title)}</strong>
+                          ${UI.hintBtn(tool.hintKey, tool.title)}
+                        </div>
+                        <div class="meta-date">${UI.esc(tool.sub)} · ${tool.stepsCount + 1} steps</div>
+                        ${prevRuns.length ? `<div class="meta-date" style="color:var(--ink);">${prevRuns.length} earlier pass(es) · continues where you left off ›</div>` : ""}
+                      </div>`;
+                  }).join("")}
+                </div>
+              ` : ""}
             </div>` : ""}
           <div class="therapy-note">${UI.esc(window.JUST_THERAPY_NOTE)}</div>
         </div>
@@ -3821,7 +4472,7 @@ const MIC_ENABLED = false;
         <!-- Linked tasks (bidirectional ⇄) -->
         <div class="card stack-sm">
           <div class="row-between">
-            <span class="section-label">⇄ to actually do (${linkedTasks.length})</span>
+            <span class="section-label">⇄ I'm going to actually do it (${linkedTasks.length})</span>
             <button type="button" class="btn btn-sm" id="fo-add-task-toggle">+ to do</button>
           </div>
           ${addTaskOpen ? `
@@ -4043,11 +4694,18 @@ const MIC_ENABLED = false;
       needHelpOpen = !needHelpOpen;
       window.JustApp.render();
     });
+    root.querySelector("#fo-not-sure-btn")?.addEventListener("click", () => {
+      notSureOpen = !notSureOpen;
+      window.JustApp.render();
+    });
+
     root.querySelectorAll("[data-inline-tool]").forEach(btn => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        if (e.target.closest("[data-hint]")) return;
         const toolId = btn.getAttribute("data-inline-tool");
         const run = window.JustToolsCore.ensureRun(th, toolId, null);
         needHelpOpen = false;
+        notSureOpen = false;
         window.JustApp.go({ name: "tool_run", thoughtId: th.id, toolId, runId: run.id, step: run.lastStep || 0, fromTaskId: null });
       });
     });
@@ -4081,7 +4739,7 @@ const MIC_ENABLED = false;
       Store.linkThoughtAndTask(th.id, newTask.id);
       addTaskOpen = false;
       Store.save();
-      Store.showToast("Added to to actually do", false);
+      Store.showToast("Added to I'm going to actually do it", false);
       window.JustApp.render();
     });
 
@@ -4198,7 +4856,7 @@ const MIC_ENABLED = false;
 
     return `
       ${UI.headerHtml({
-        title: "to actually do",
+        title: "I'm going to actually do it",
         backRoute: "home",
         hintKey: "screen_todo_list"
       })}
@@ -4263,7 +4921,7 @@ const MIC_ENABLED = false;
     const primaryThought = linkedThoughts[0];
 
     return `
-      ${UI.headerHtml({ title: "to actually do", backRoute: "todo_list", hintKey: "screen_todo_detail" })}
+      ${UI.headerHtml({ title: "I'm going to actually do it", backRoute: "todo_list", hintKey: "screen_todo_detail" })}
       <main class="screen-body">
         <!-- Original task title shown ONCE -->
         <div>
@@ -4295,7 +4953,7 @@ const MIC_ENABLED = false;
               const ins = (th.insights || []).slice().sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
               const last = ins.length ? ins[ins.length - 1] : null;
               return `
-                <button type="button" class="conn-thought" data-open-linked-fo="${UI.esc(th.id)}"><span class="conn-arrow" aria-hidden="true">⇄</span> figure it out: ${UI.esc(th.text)} ›</button>
+                <button type="button" class="conn-thought" data-open-linked-fo="${UI.esc(th.id)}"><span class="conn-arrow" aria-hidden="true">⇄</span> help me to figure it out: ${UI.esc(th.text)} ›</button>
                 ${last ? `<button type="button" class="conn-insight" data-open-linked-fo="${UI.esc(th.id)}"><span class="conn-insight-label">keep in mind${ins.length > 1 ? " · " + ins.length : ""}</span> <span class="conn-insight-text">${UI.esc(last.text)}</span></button>` : ""}
               `;
             }).join("")}
@@ -4345,7 +5003,7 @@ const MIC_ENABLED = false;
               <div class="card stack-sm">
                 <div class="stuck-options">
                   <button type="button" class="btn ${activeStuckAction === "steps" ? "btn-primary" : ""}" data-stuck-opt="steps"><span class="cmp-num">1</span>break into steps</button>
-                  <button type="button" class="btn" data-stuck-opt="fo"><span class="cmp-num">2</span>figure it out</button>
+                  <button type="button" class="btn" data-stuck-opt="fo"><span class="cmp-num">2</span>help me to figure it out</button>
                   <button type="button" class="btn ${activeStuckAction === "reschedule" ? "btn-primary" : ""}" data-stuck-opt="reschedule"><span class="cmp-num">3</span>reschedule</button>
                   <button type="button" class="btn ${activeStuckAction === "letgo" ? "btn-primary" : ""}" data-stuck-opt="letgo"><span class="cmp-num">4</span>let go</button>
                 </div>
@@ -4422,7 +5080,7 @@ const MIC_ENABLED = false;
         <div class="card stack-sm">
           <div class="row-between">
             <button type="button" class="btn btn-ghost btn-sm" id="todo-thoughts-toggle" style="padding-left:0;">
-              <span>figure it out ${taskThoughtsOpen ? "▾" : "›"}</span>
+              <span>help me to figure it out ${taskThoughtsOpen ? "▾" : "›"}</span>
             </button>
             ${UI.hintBtn("task_thoughts", "thoughts about this action")}
           </div>
@@ -4436,7 +5094,7 @@ const MIC_ENABLED = false;
             rows: 3
           })}
           <div class="row-between">
-            <button type="button" class="btn btn-sm btn-primary" id="todo-send-to-fo">figure it out ⇄</button>
+            <button type="button" class="btn btn-sm btn-primary" id="todo-send-to-fo">help me to figure it out ⇄</button>
             ${linkedThoughts.length > 0 ? `
               <button type="button" class="btn btn-sm" data-open-linked-fo="${UI.esc(linkedThoughts[0].id)}">open linked thought ›</button>
             ` : ""}
@@ -4520,7 +5178,7 @@ const MIC_ENABLED = false;
     function addCalendarTask() {
       const text = (calInput?.value || "").trim();
       if (!text || !selectedDate) return;
-      Store.pushUndo("Added to to actually do");
+      Store.pushUndo("Added to I'm going to actually do it");
       st.tasks.unshift({
         id: Store.uid("tk"),
         text,
@@ -4740,7 +5398,7 @@ const MIC_ENABLED = false;
         }
         return;
       }
-      Store.pushUndo("Sent thought to figure it out");
+      Store.pushUndo("Sent thought to help me to figure it out");
       const newTh = {
         id: Store.uid("th"),
         text: txt,
@@ -4803,9 +5461,11 @@ const MIC_ENABLED = false;
 
 
 /* === tools-picker.js === */
-// need help picker ("what would help you move forward?") + shared tool runner +
-// Tool 1 (looking for a solution) & Tool 2 (worries & fears)
+// need help picker (difficulty-based + "I'm not sure") + shared tool runner +
+// Tool 1 (looking for a solution — 4 steps + final) & Tool 2 (worries & fears — 7 steps + final)
 (function () {
+  let pickerNotSureOpen = false;
+
   function createInitialToolData(toolId) {
     if (toolId === "solution") {
       return {
@@ -4835,6 +5495,7 @@ const MIC_ENABLED = false;
       return {
         rule: "",
         level: 50,
+        levelTouched: false,
         feelings: {},
         otherEmotion: "",
         disadvantages: [""],
@@ -4844,6 +5505,7 @@ const MIC_ENABLED = false;
         preference: "",
         realistic: "",
         levelAfter: 50,
+        levelAfterTouched: false,
         feelingsAfter: {}
       };
     }
@@ -4880,12 +5542,6 @@ const MIC_ENABLED = false;
     if (!run) {
       run = createNewRun(th, toolId);
     }
-    // Backwards-compatibility migration for worries know/assuming lists
-    // Round 5: runs saved before the two-phase option step reopen on the weighing phase if pros/cons exist
-    if (toolId === "solution" && run.data && run.data.optionsListed === undefined) {
-      const hasPC = (run.data.options || []).some(o => [...(o.pros || []), ...(o.cons || [])].some(x => x && x.trim()) || o.chosen);
-      run.data.optionsListed = !!hasPC || (run.lastStep || 0) > 0;
-    }
     if (toolId === "worries" && run.data) {
       if (!Array.isArray(run.data.knowList)) {
         run.data.knowList = [run.data.know || ""];
@@ -4897,36 +5553,65 @@ const MIC_ENABLED = false;
     return run;
   }
 
+  function orderedTools(fromTaskId) {
+    const order = ["solution", "worries", "demands", "upset"];
+    let list = order.map(id => window.JUST_TOOLS.find(t => t.id === id)).filter(Boolean);
+    if (fromTaskId) {
+      list = list.filter(t => t.stuckAllowed).sort((a, b) => a.stuckOrder - b.stuckOrder);
+    }
+    return list;
+  }
+
   function renderPicker(thoughtId, fromTaskId) {
     const UI = window.JustUI;
     const st = window.JustStore.get();
     const th = st.thoughts.find(t => t.id === thoughtId);
     if (!th) return `<main class="screen-body">Thought not found.</main>`;
 
-    let list = window.JUST_TOOLS.slice();
-    if (fromTaskId) {
-      list = list.filter(t => t.stuckAllowed).sort((a, b) => a.stuckOrder - b.stuckOrder);
-    }
+    const list = orderedTools(fromTaskId);
 
     return `
       ${UI.headerHtml({ title: "need help", backRoute: fromTaskId ? "todo_detail:" + fromTaskId : "fo_detail:" + th.id, hintKey: "screen_tool_picker" })}
       <main class="screen-body">
         <div class="meta-date">${UI.esc(window.JustTools?.latestThoughtText ? window.JustTools.latestThoughtText(th) : th.text)}</div>
-        <div style="font-size:18px;font-weight:600;">what would help you move forward?</div>
-        <div class="stack">
+        <div class="diff-heading draft-copy" style="font-size:18px;font-weight:600;">What's making this difficult?</div>
+        <div class="stack-sm">
           ${list.map(tool => {
             const prevRuns = th.toolRuns.filter(r => r.toolId === tool.id);
             return `
-              <div class="card card-clickable" data-pick-tool="${UI.esc(tool.id)}">
+              <button type="button" class="card card-clickable diff-choice" data-pick-tool="${UI.esc(tool.id)}">
                 <div class="row-between">
-                  <strong>${UI.esc(tool.title)}</strong>
-                  ${UI.hintBtn(tool.hintKey, tool.title)}
+                  <strong class="draft-copy">${UI.esc(tool.difficultyPrompt)}</strong>
+                  <span class="meta-date">›</span>
                 </div>
-                <div class="meta-date" style="margin-top:4px;">${UI.esc(tool.sub)} · ${tool.stepsCount} short steps</div>
-                ${prevRuns.length > 0 ? `<div class="meta-date" style="margin-top:4px;color:var(--ink);">${prevRuns.length} earlier pass(es) · continues where you left off ›</div>` : ""}
-              </div>
+                <div class="meta-date" style="margin-top:3px;">${UI.esc(tool.title)} · ${tool.stepsCount + 1} steps</div>
+                ${prevRuns.length > 0 ? `<div class="meta-date" style="margin-top:3px;color:var(--ink);">${prevRuns.length} earlier pass(es) · continues where you left off ›</div>` : ""}
+              </button>
             `;
           }).join("")}
+          <button type="button" class="card card-clickable diff-not-sure" id="picker-not-sure-btn" aria-expanded="${pickerNotSureOpen}">
+            <div class="row-between">
+              <strong class="draft-copy">I'm not sure</strong>
+              <span class="meta-date">${pickerNotSureOpen ? "▴" : "▾"}</span>
+            </div>
+          </button>
+          ${pickerNotSureOpen ? `
+            <div class="stack-sm not-sure-list" id="picker-not-sure-list">
+              ${list.map(tool => {
+                const prevRuns = th.toolRuns.filter(r => r.toolId === tool.id);
+                return `
+                  <div class="card card-clickable" data-pick-tool="${UI.esc(tool.id)}" role="button" tabindex="0">
+                    <div class="row-between">
+                      <strong>${UI.esc(tool.title)}</strong>
+                      ${UI.hintBtn(tool.hintKey, tool.title)}
+                    </div>
+                    <div class="meta-date" style="margin-top:4px;">${UI.esc(tool.sub)} · ${tool.stepsCount + 1} steps</div>
+                    ${prevRuns.length > 0 ? `<div class="meta-date" style="margin-top:4px;color:var(--ink);">${prevRuns.length} earlier pass(es) · continues where you left off ›</div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
         </div>
         <div class="therapy-note">${UI.esc(window.JUST_THERAPY_NOTE)}</div>
       </main>
@@ -4934,13 +5619,18 @@ const MIC_ENABLED = false;
   }
 
   function bindPicker(root, thoughtId, fromTaskId) {
+    root.querySelector("#picker-not-sure-btn")?.addEventListener("click", () => {
+      pickerNotSureOpen = !pickerNotSureOpen;
+      window.JustApp.render();
+    });
     root.querySelectorAll("[data-pick-tool]").forEach(card => {
       card.addEventListener("click", (e) => {
-        if (e.target.closest("button")) return;
+        if (e.target.closest("[data-hint]")) return;
         const toolId = card.getAttribute("data-pick-tool");
         const st = window.JustStore.get();
         const th = st.thoughts.find(t => t.id === thoughtId);
         if (!th) return;
+        pickerNotSureOpen = false;
         const run = ensureRun(th, toolId, null);
         window.JustApp.go({ name: "tool_run", thoughtId, toolId, runId: run.id, step: run.lastStep || 0, fromTaskId });
       });
@@ -4951,10 +5641,77 @@ const MIC_ENABLED = false;
     return window.JustUI.emotionScaleList(prefix, mapObj, otherVal, runId, prevMap);
   }
 
-  function renderInsightStep(th, tool, run, returnStep = null) {
+  function formatEmotionsList(map) {
+    const entries = Object.keys(map || {})
+      .filter(k => Number(map[k]) > 0)
+      .map(k => k + " " + Number(map[k]) + "%");
+    return entries.length ? entries.join(", ") : "";
+  }
+
+  function renderBeforeNowHtml(tool, run) {
+    const UI = window.JustUI;
+    const d = run.data || {};
+    const rows = [];
+
+    if (tool.id === "demands") {
+      if (d.levelTouched || d.levelAfterTouched) {
+        rows.push({ label: "Belief strength", value: Number(d.level || 0) + "% → " + Number(d.levelAfter || 0) + "%" });
+      }
+      const emoBefore = formatEmotionsList(d.feelings);
+      const emoNow = formatEmotionsList(d.feelingsAfter);
+      if (emoBefore) rows.push({ label: "Emotions before", value: emoBefore });
+      if (emoNow) rows.push({ label: "Emotions now", value: emoNow });
+      const afterText = (d.preference || "").trim() || (d.realistic || "").trim();
+      if ((d.rule || "").trim() && afterText) {
+        rows.push({ label: "Before", value: d.rule.trim() });
+        rows.push({ label: "Now", value: afterText });
+      }
+    } else if (tool.id === "upset") {
+      const emoBefore = formatEmotionsList(d.feelings);
+      const emoNow = formatEmotionsList(d.feelingsAfter);
+      if (emoBefore) rows.push({ label: "Emotions before", value: emoBefore });
+      if (emoNow) rows.push({ label: "Emotions now", value: emoNow });
+      const afterText = (d.realistic || "").trim() || (d.positive || "").trim();
+      if ((d.thought || "").trim() && afterText) {
+        rows.push({ label: "Before", value: d.thought.trim() });
+        rows.push({ label: "Now", value: afterText });
+      }
+    } else if (tool.id === "worries") {
+      if ((d.prediction || "").trim() && (d.outcome || "").trim()) {
+        rows.push({ label: "Prediction", value: d.prediction.trim() });
+        rows.push({ label: "What happened", value: d.outcome.trim() });
+      }
+    } else if (tool.id === "solution") {
+      const chosen = (d.options || []).filter(o => o.chosen && o.text && o.text.trim()).map(o => o.text.trim());
+      if (chosen.length) rows.push({ label: "Chosen option", value: chosen.join(", ") });
+      if ((d.howDidItGo || "").trim()) rows.push({ label: "How did it go", value: d.howDidItGo.trim() });
+    }
+
+    if (!rows.length) return "";
+    return `
+      <div class="before-now-card stack-sm" id="before-now-summary">
+        <div class="section-label draft-copy">Before → Now</div>
+        <div class="before-now-rows">
+          ${rows.map(r => `
+            <div class="before-now-row">
+              <span class="before-now-label">${UI.esc(r.label)}</span>
+              <span class="before-now-val">${UI.esc(r.value)}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderInsightStep(th, tool, run, returnStep = null, fromTaskId = null) {
     const UI = window.JustUI;
     const d = run.data;
+    const beforeNow = renderBeforeNowHtml(tool, run);
+    const pendingActions = window.JustTools?.previewActions ? window.JustTools.previewActions(run, fromTaskId) : [];
+
     return `
+      ${beforeNow}
+
       <div class="card stack-sm">
         <div class="row-between">
           <strong>keep in mind (optional)</strong>
@@ -4971,22 +5728,39 @@ const MIC_ENABLED = false;
           <input type="checkbox" id="tool-insight-remind" ${d.draftRemind ? "checked" : ""} />
           <span>Remind me next time</span>
         </label>
-        <div class="therapy-note">${UI.esc(window.JUST_THERAPY_NOTE)}</div>
-        <div class="row-wrap">
-          <button type="button" class="btn btn-primary" id="tool-finish-btn">save &amp; finish</button>
-          ${returnStep !== null && returnStep !== undefined ? `<button type="button" class="btn btn-sm" data-tool-jump="${returnStep}">← back to step ${returnStep + 1}</button>` : ""}
-        </div>
       </div>
+
+      <div class="card stack-sm" id="tool-what-now">
+        <strong class="draft-copy">What would you like to do now?</strong>
+        ${pendingActions.length > 0 ? `
+          <div class="meta-date">${pendingActions.map(a => "• " + UI.esc(a.text)).join("<br>")}</div>
+        ` : `
+          ${UI.micInput({
+            id: "tool-extra-task-text",
+            value: d.extraTaskText || "",
+            placeholder: "optional task to add...",
+            multiline: false,
+            attrs: 'data-field="extraTaskText"'
+          })}
+        `}
+        <div class="stack-sm">
+          <button type="button" class="btn btn-primary draft-copy" id="tool-add-tasks-btn">Add to my tasks</button>
+          <button type="button" class="btn draft-copy" id="tool-finish-no-task-btn">Finish without a task</button>
+        </div>
+        ${returnStep !== null && returnStep !== undefined ? `<button type="button" class="btn btn-sm" data-tool-jump="${returnStep}">← back to step ${returnStep + 1}</button>` : ""}
+      </div>
+
+      <div class="therapy-note">${UI.esc(window.JUST_THERAPY_NOTE)}</div>
     `;
   }
 
-  // Tool 1: looking for a solution (3 steps + final insight)
+  // Tool 1: looking for a solution (4 steps + final)
   function renderSolutionStep(th, run, step, fromTaskId) {
     const UI = window.JustUI;
     const d = run.data;
 
-    if (step === 0 && !d.optionsListed) {
-      // Round 5, phase 1: compact list of options only (rev 18 §4; Dina 27.12: first write all options, then go on)
+    if (step === 0) {
+      // Step 1: compact list of options only
       return `
         <div class="row-between">
           <strong>What options are available to you?</strong>
@@ -5007,8 +5781,8 @@ const MIC_ENABLED = false;
       `;
     }
 
-    if (step === 0) {
-      // Step 1, phase 2: weigh options — one option open at a time, pros | cons numbered
+    if (step === 1) {
+      // Step 2: weigh options — one option open at a time, pros | cons numbered
       if (d.openOption === undefined) d.openOption = 0;
       const optionsHtml = d.options.map((opt, idx) => {
         const isOpen = d.openOption === idx;
@@ -5073,21 +5847,18 @@ const MIC_ENABLED = false;
         </div>
         <div class="row-wrap">
           <button type="button" class="btn btn-sm" id="sol-add-opt">+ add another option</button>
-          <button type="button" class="btn btn-sm btn-ghost" id="sol-back-list">← options</button>
         </div>
       `;
     }
 
-    if (step === 1) {
-      // Step 2: my plan — each chosen option keeps its own linked actions!
+    if (step === 2) {
+      // Step 3: my plan — each chosen option keeps its own linked actions
       const chosen = d.options.filter(o => o.chosen && o.text.trim());
 
-      // Ensure each chosen option has at least one action slot linked to its optionId
       if (chosen.length > 0) {
         chosen.forEach(opt => {
           const hasForOpt = d.actions.some(a => a.optionId === opt.id);
           if (!hasForOpt) {
-            // Re-assign first unlinked empty action if one exists, else create one
             const unlinkedEmpty = d.actions.find(a => !a.optionId && !a.text.trim());
             if (unlinkedEmpty) {
               unlinkedEmpty.optionId = opt.id;
@@ -5163,7 +5934,7 @@ const MIC_ENABLED = false;
       `;
     }
 
-    if (step === 2) {
+    if (step === 3) {
       return `
         <div class="row-between">
           <strong>how did it go?</strong>
@@ -5171,16 +5942,16 @@ const MIC_ENABLED = false;
         </div>
         ${UI.micInput({ id: "sol-hdg", value: d.howDidItGo || "", placeholder: "outcome of your action...", multiline: true, rows: 3, attrs: 'data-field="howDidItGo"' })}
         <div class="row-wrap">
-          <button type="button" class="btn btn-sm" data-tool-jump="1">return to my plan</button>
+          <button type="button" class="btn btn-sm" data-tool-jump="2">return to my plan</button>
           <button type="button" class="btn btn-sm" data-tool-jump="0">explore other options</button>
         </div>
       `;
     }
 
-    return renderInsightStep(th, window.JUST_TOOLS[0], run);
+    return renderInsightStep(th, window.JUST_TOOLS[0], run, null, fromTaskId);
   }
 
-  // Tool 2: worries & fears (4 steps + final insight)
+  // Tool 2: worries & fears (7 steps + final — one question per screen)
   function renderWorriesStep(th, run, step) {
     const UI = window.JustUI;
     const d = run.data;
@@ -5188,6 +5959,13 @@ const MIC_ENABLED = false;
     if (!Array.isArray(d.assumingList)) d.assumingList = [d.assuming || ""];
 
     if (step === 0) {
+      return `
+        <div class="row-between"><strong>your prediction</strong>${UI.hintBtn("wor_prediction", "prediction")}</div>
+        ${UI.micInput({ id: "wor-pred", value: d.prediction, placeholder: "Describe what you fear might happen...", multiline: true, rows: 3, attrs: 'data-field="prediction"' })}
+      `;
+    }
+
+    if (step === 1) {
       const knowHtml = d.knowList.map((v, i) => `
         <div class="two-col-item">
           <span class="entry-num">${i + 1}.</span>
@@ -5203,10 +5981,7 @@ const MIC_ENABLED = false;
       `).join("");
 
       return `
-        <div class="row-between"><strong>your prediction</strong>${UI.hintBtn("wor_prediction", "prediction")}</div>
-        ${UI.micInput({ id: "wor-pred", value: d.prediction, placeholder: "Describe what you fear might happen...", multiline: true, rows: 2, attrs: 'data-field="prediction"' })}
-
-        <div class="row-between" style="margin-top:6px;"><strong>What made you think this might happen?</strong>${UI.hintBtn("wor_reason", "reason")}</div>
+        <div class="row-between"><strong>What made you think this might happen?</strong>${UI.hintBtn("wor_reason", "reason")}</div>
         ${UI.twoColNumbered({
           id: "wor_ka_" + run.id,
           left: {
@@ -5220,14 +5995,17 @@ const MIC_ENABLED = false;
             addBtnHtml: `<button type="button" class="two-col-add-btn" data-list-add="assumingList">+ add</button>`
           }
         })}
-
-        <div class="row-between" style="margin-top:6px;"><strong>What would happen next if this came true?</strong>${UI.hintBtn("wor_consequence", "consequence")}</div>
-        ${UI.micInput({ id: "wor-cons", value: d.consequence, placeholder: "possible consequences...", multiline: true, rows: 2, attrs: 'data-field="consequence"' })}
       `;
     }
 
-    if (step === 1) {
-      // Step 2: prevention & preparation — two-column numbered comparison!
+    if (step === 2) {
+      return `
+        <div class="row-between"><strong>What would happen next if this came true?</strong>${UI.hintBtn("wor_consequence", "consequence")}</div>
+        ${UI.micInput({ id: "wor-cons", value: d.consequence, placeholder: "possible consequences...", multiline: true, rows: 3, attrs: 'data-field="consequence"' })}
+      `;
+    }
+
+    if (step === 3) {
       const prevHtml = d.prevention.map((a, i) => `
         <div class="two-col-item">
           <input type="checkbox" class="two-col-chk" data-wor-sel="prevention" data-wor-idx="${i}" ${a.selected ? "checked" : ""} aria-label="choose prevention ${i + 1}" />
@@ -5270,7 +6048,7 @@ const MIC_ENABLED = false;
       `;
     }
 
-    if (step === 2) {
+    if (step === 4) {
       const careItems = window.JUST_UNCERTAINTY_CARE.map(c => ({
         title: c.title,
         bodyHtml: `<div style="font-size:13px;color:var(--ink-2);">${UI.esc(c.body)}</div>`
@@ -5287,7 +6065,7 @@ const MIC_ENABLED = false;
       `;
     }
 
-    if (step === 3) {
+    if (step === 5) {
       return `
         <strong>return after the event</strong>
         ${UI.twoColNumbered({
@@ -5302,7 +6080,12 @@ const MIC_ENABLED = false;
             itemsHtml: `<div class="two-col-item"><span class="entry-num">1.</span><textarea id="wor-outcome" class="two-col-input" rows="2" placeholder="actual outcome..." data-field="outcome">${UI.esc(d.outcome || "")}</textarea></div>`
           }
         })}
-        <div class="row-between" style="margin-top:6px;"><strong>still worried?</strong>${UI.hintBtn("wor_still", "still worried")}</div>
+      `;
+    }
+
+    if (step === 6) {
+      return `
+        <div class="row-between"><strong>still worried?</strong>${UI.hintBtn("wor_still", "still worried")}</div>
         ${UI.micInput({ id: "wor-still-in", value: d.stillWorried, placeholder: "still worried?", multiline: false, attrs: 'data-field="stillWorried"' })}
         <div class="row-wrap">
           <button type="button" class="btn btn-sm" data-tool-jump="0">continue figuring it out</button>
@@ -5328,9 +6111,11 @@ const MIC_ENABLED = false;
 
 
 /* === tools-cbt.js === */
-// Tool 3 (demands on myself, others or life — 8 steps) & Tool 4 (upset — 7 steps) + full tool runner & bindings
+// Tool 3 (demands on myself, others or life — 10 steps + final) & Tool 4 (upset — 7 steps + final) + full tool runner & bindings
 (function () {
-  function renderDemandsStep(th, run, step, returnStep) {
+  const LABEL_TODO = "I'm going to actually do it";
+
+  function renderDemandsStep(th, run, step, returnStep, fromTaskId) {
     const UI = window.JustUI;
     const Core = window.JustToolsCore;
     const d = run.data;
@@ -5357,7 +6142,6 @@ const MIC_ENABLED = false;
       `;
     }
     if (step === 3) {
-      // Disadvantages vs Advantages as two-column numbered comparison
       const disHtml = d.disadvantages.map((v, i) => `
         <div class="two-col-item">
           <span class="entry-num">${i + 1}.</span>
@@ -5391,40 +6175,51 @@ const MIC_ENABLED = false;
     if (step === 4) {
       return `
         <div class="row-between"><strong>Where did this rule come from?</strong>${UI.hintBtn("dem_origin", "origin")}</div>
-        ${UI.micInput({ id: "dem-origin", value: d.origin, placeholder: "where it came from...", multiline: true, rows: 2, attrs: 'data-field="origin"' })}
-
-        <div class="row-between" style="margin-top:6px;"><strong>Does this rule apply to everyone? Why?</strong>${UI.hintBtn("dem_scope", "scope")}</div>
-        ${UI.micInput({ id: "dem-scope", value: d.scope, placeholder: "does it apply to everyone?", multiline: true, rows: 2, attrs: 'data-field="scope"' })}
+        ${UI.micInput({ id: "dem-origin", value: d.origin, placeholder: "where it came from...", multiline: true, rows: 3, attrs: 'data-field="origin"' })}
       `;
     }
     if (step === 5) {
+      return `
+        <div class="row-between"><strong>Does this rule apply to everyone? Why?</strong>${UI.hintBtn("dem_scope", "scope")}</div>
+        ${UI.micInput({ id: "dem-scope", value: d.scope, placeholder: "does it apply to everyone?", multiline: true, rows: 3, attrs: 'data-field="scope"' })}
+      `;
+    }
+    if (step === 6) {
       return `
         <div class="row-between"><strong>Rephrase your demand as a preference.</strong>${UI.hintBtn("dem_preference", "preference")}</div>
         ${UI.micInput({ id: "dem-pref", value: d.preference, placeholder: "I would prefer... even if...", multiline: true, rows: 3, attrs: 'data-field="preference"' })}
       `;
     }
-    if (step === 6) {
+    if (step === 7) {
       return `
         <div class="row-between"><strong>Consider what you can reasonably expect, even if it differs from what you would prefer.</strong>${UI.hintBtn("dem_realistic", "realistic expectations")}</div>
         ${UI.micInput({ id: "dem-real", value: d.realistic, placeholder: "realistic expectations...", multiline: true, rows: 3, attrs: 'data-field="realistic"' })}
       `;
     }
-    if (step === 7) {
+    if (step === 8) {
       return `
         <div class="stack-sm" data-cmp-id="dem_cmp_${UI.esc(run.id)}">
+          <div class="row-between"><strong>How strongly do you believe it now?</strong>${UI.hintBtn("dem_level", "conviction")}</div>
           <div class="card stack-sm">
             <div class="row-between"><span class="meta-date">conviction before: ${d.level}%</span><strong>now: ${d.levelAfter}%</strong></div>
             <input type="range" min="0" max="100" value="${d.levelAfter}" data-range-field="levelAfter" style="width:100%;accent-color:var(--ink);" />
           </div>
-          <div class="section-label">emotions now (gray = before, black = now)</div>
+        </div>
+      `;
+    }
+    if (step === 9) {
+      return `
+        <div class="stack-sm" data-cmp-id="dem_emo_cmp_${UI.esc(run.id)}">
+          <div class="row-between"><strong>How do you feel now?</strong>${UI.hintBtn("dem_feelings", "emotions now")}</div>
+          <div class="meta-date">gray = before, black = now</div>
           ${Core.renderEmotionGrid("feelingsAfter", d.feelingsAfter, undefined, run.id, d.feelings)}
         </div>
       `;
     }
-    return Core.renderInsightStep(th, window.JUST_TOOLS[1], run, returnStep);
+    return Core.renderInsightStep(th, window.JUST_TOOLS[1], run, returnStep, fromTaskId);
   }
 
-  function renderUpsetStep(th, run, step, returnStep) {
+  function renderUpsetStep(th, run, step, returnStep, fromTaskId) {
     const UI = window.JustUI;
     const Core = window.JustToolsCore;
     const d = run.data;
@@ -5447,7 +6242,7 @@ const MIC_ENABLED = false;
         ${UI.micInput({ id: "ups-th", value: d.thought, placeholder: "your first interpretation...", multiline: true, rows: 3, attrs: 'data-field="thought"' })}
       `;
     }
-    if (step === 3 || step === 4) {
+    if (step === 3) {
       const supHtml = d.supports.map((v, i) => `
         <div class="two-col-item">
           <span class="entry-num">${i + 1}.</span>
@@ -5462,23 +6257,25 @@ const MIC_ENABLED = false;
         </div>
       `).join("");
 
+      return UI.twoColNumbered({
+        id: "ups_ev_" + run.id,
+        left: {
+          title: "supports",
+          hintKey: "ups_supports",
+          itemsHtml: supHtml,
+          addBtnHtml: `<button type="button" class="two-col-add-btn" data-list-add="supports">+ add</button>`
+        },
+        right: {
+          title: "suggests otherwise",
+          hintKey: "ups_otherwise",
+          itemsHtml: othHtml,
+          addBtnHtml: `<button type="button" class="two-col-add-btn" data-list-add="otherwise">+ add</button>`
+        }
+      });
+    }
+    if (step === 4) {
       return `
-        ${UI.twoColNumbered({
-          id: "ups_ev_" + run.id,
-          left: {
-            title: "supports",
-            hintKey: "ups_supports",
-            itemsHtml: supHtml,
-            addBtnHtml: `<button type="button" class="two-col-add-btn" data-list-add="supports">+ add</button>`
-          },
-          right: {
-            title: "suggests otherwise",
-            hintKey: "ups_otherwise",
-            itemsHtml: othHtml,
-            addBtnHtml: `<button type="button" class="two-col-add-btn" data-list-add="otherwise">+ add</button>`
-          }
-        })}
-        <div class="stack-sm" style="margin-top:6px;">
+        <div class="stack-sm" data-cmp-id="ups_unk_${UI.esc(run.id)}">
           <div class="row-between"><strong>What do you still not know?</strong>${UI.hintBtn("ups_unknown", "unknown")}</div>
           ${UI.entryAccordion("entry_unknown_" + run.id, d.unknown, (v, i) => UI.micInput({ id: "ups-unk-" + i, value: v, placeholder: "what you can't establish yet...", multiline: false, attrs: `data-list-field="unknown" data-list-idx="${i}"` }))}
           <button type="button" class="btn btn-sm" data-list-add="unknown">+ add</button>
@@ -5507,7 +6304,7 @@ const MIC_ENABLED = false;
         ${Core.renderEmotionGrid("feelingsAfter", d.feelingsAfter, undefined, run.id, d.feelings)}
       `;
     }
-    return Core.renderInsightStep(th, window.JUST_TOOLS[3], run, returnStep);
+    return Core.renderInsightStep(th, window.JUST_TOOLS[3], run, returnStep, fromTaskId);
   }
 
   function firstText(...values) {
@@ -5521,8 +6318,8 @@ const MIC_ENABLED = false;
     const d = run.data;
     let text = "";
     if (run.toolId === "demands") {
-      if (step > 6) text = firstText(d.preference, d.realistic);
-      else if (step > 5) text = firstText(d.preference);
+      if (step > 7) text = firstText(d.preference, d.realistic);
+      else if (step > 6) text = firstText(d.preference);
       if (!text && step > 0) text = firstText(d.rule);
     } else if (run.toolId === "upset") {
       if (step > 5) text = firstText(d.realistic, d.positive);
@@ -5531,7 +6328,7 @@ const MIC_ENABLED = false;
     } else if (run.toolId === "worries") {
       if (step > 0) text = firstText(d.prediction);
     } else if (run.toolId === "solution") {
-      if (step > 0) {
+      if (step > 1) {
         const chosen = d.options.filter(o => o.chosen && firstText(o.text));
         if (chosen.length === 1) text = firstText(chosen[0].text);
         else if (chosen.length > 1) return chosen.map((o, i) => (i + 1) + ". " + firstText(o.text)).join("\n");
@@ -5562,7 +6359,7 @@ const MIC_ENABLED = false;
           add("action_" + (a.id || i), a.text, a.date, a.support, opt ? opt.id : "", opt ? opt.text : "");
         }
       });
-      if (!out.length && !manual && !fromTaskId) {
+      if (!out.length && !fromTaskId) {
         d.options.forEach((o, i) => {
           if (o.chosen) add("option_" + (o.id || i), o.text, "", "", o.id, o.text);
         });
@@ -5573,17 +6370,21 @@ const MIC_ENABLED = false;
         d[kind].forEach((a, i) => all.push({ a, key: kind + "_" + i }));
       });
       let picked = all.filter(x => x.a.selected && firstText(x.a.text));
-      if (!picked.length && !manual && !d.noActionBranch) {
+      if (!picked.length && !d.noActionBranch) {
         picked = all.filter(x => firstText(x.a.text));
       }
       picked.forEach(x => add(x.key, x.a.text, x.a.date));
-      if (!out.length && !manual && !d.noActionBranch) {
+      if (!out.length && !d.noActionBranch) {
         add("conclusion", firstText(d.draftInsight, d.savedInsight));
       }
     } else if (run.toolId === "demands") {
       add("conclusion", firstText(d.preference, d.realistic, d.rule, d.draftInsight, d.savedInsight));
     } else if (run.toolId === "upset") {
       add("conclusion", firstText(d.realistic, d.positive, d.thought, d.event, d.draftInsight, d.savedInsight));
+    }
+
+    if (!out.length && firstText(d.extraTaskText)) {
+      add("extra_task", d.extraTaskText);
     }
     return out;
   }
@@ -5620,7 +6421,6 @@ const MIC_ENABLED = false;
       }
     } else {
       actions.forEach(a => {
-        // Deduplicate: check gen.items[a.key] AND fallback-scan st.tasks by sourceRunId + sourceKey
         let existingId = gen.items[a.key];
         let tk = existingId ? st.tasks.find(t => t.id === existingId) : null;
         if (!tk) {
@@ -5685,7 +6485,7 @@ const MIC_ENABLED = false;
     gen.dismissed = false;
     run.generated = gen;
     if (created || changed) {
-      Store.setUndoSnapshot(before, created ? "Added " + created + " action(s) to to actually do" : "Updated linked action in to actually do", restored => {
+      Store.setUndoSnapshot(before, created ? "Added " + created + " action(s) to " + LABEL_TODO : "Updated linked action in " + LABEL_TODO, restored => {
         const rt = restored.thoughts.find(t => t.id === th.id);
         const rr = rt?.toolRuns.find(r => r.id === run.id);
         if (rr) {
@@ -5694,7 +6494,7 @@ const MIC_ENABLED = false;
         }
       });
     } else if (manual) {
-      Store.showToast("Already synced to to actually do", false);
+      Store.showToast("Already synced to " + LABEL_TODO, false);
     }
     Store.save();
     return !!(created || changed);
@@ -5706,7 +6506,7 @@ const MIC_ENABLED = false;
     const ids = [...new Set(Object.values(run.generated?.items || {}))];
     const tasks = st.tasks.filter(t => ids.includes(t.id) && !t.letGo);
     if (!tasks.length) return "";
-    return '<div class="card stack-sm"><div class="section-label">⇄ to actually do (' + tasks.length + ')</div>' +
+    return '<div class="card stack-sm"><div class="section-label">⇄ ' + UI.esc(LABEL_TODO) + ' (' + tasks.length + ')</div>' +
       tasks.map(t =>
         '<div class="generated-task" data-nav="todo_detail:' + UI.esc(t.id) + '" role="button" tabindex="0">' +
           '<div>' + UI.esc(t.text) + ' ›</div>' +
@@ -5751,21 +6551,24 @@ const MIC_ENABLED = false;
     window.JustStore.save();
 
     let body = "";
-    if (toolId === "solution") body = curStep === total - 1 ? Core.renderInsightStep(th, tool, run, returnStep) : Core.renderSolutionStep(th, run, curStep, fromTaskId);
-    else if (toolId === "worries") body = curStep === total - 1 ? Core.renderInsightStep(th, tool, run, returnStep) : Core.renderWorriesStep(th, run, curStep);
-    else if (toolId === "demands") body = renderDemandsStep(th, run, curStep, returnStep);
-    else body = renderUpsetStep(th, run, curStep, returnStep);
+    if (toolId === "solution") body = curStep === total - 1 ? Core.renderInsightStep(th, tool, run, returnStep, fromTaskId) : Core.renderSolutionStep(th, run, curStep, fromTaskId);
+    else if (toolId === "worries") body = curStep === total - 1 ? Core.renderInsightStep(th, tool, run, returnStep, fromTaskId) : Core.renderWorriesStep(th, run, curStep);
+    else if (toolId === "demands") body = renderDemandsStep(th, run, curStep, returnStep, fromTaskId);
+    else body = renderUpsetStep(th, run, curStep, returnStep, fromTaskId);
 
     return `
       ${UI.headerHtml({
         title: tool.title,
         backRoute: "fo_detail:" + th.id,
         hintKey: "screen_tool_run",
-        rightExtra: `<span class="meta-date">${curStep + 1} / ${total}</span>`
+        rightExtra: `<button type="button" class="header-text-btn draft-copy" id="tool-save-exit">Save &amp; exit</button>`
       })}
       <main class="screen-body tool-screen">
-        <div class="tool-progress" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${curStep + 1}" aria-label="step ${curStep + 1} / ${total}">
-          ${Array.from({ length: total }, (_, i) => `<span class="${i <= curStep ? "done" : ""}"></span>`).join("")}
+        <div class="tool-progress-block">
+          <div class="tool-step-label">Step ${curStep + 1} of ${total}</div>
+          <div class="tool-progress" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${curStep + 1}" aria-label="Step ${curStep + 1} of ${total}">
+            ${Array.from({ length: total }, (_, i) => `<span class="${i <= curStep ? "done" : ""}"></span>`).join("")}
+          </div>
         </div>
         <div class="tool-context">${UI.esc(currentThoughtText(th, run, curStep))}</div>
         ${renderEarlierPassesHtml(th, run)}
@@ -5783,12 +6586,38 @@ const MIC_ENABLED = false;
           ${curStep < total - 1 ? `
             <div class="row-wrap" style="gap:8px;">
               <button type="button" class="btn btn-sm" id="tool-finish-early">finish here</button>
-              <button type="button" class="btn btn-primary" id="tool-next">continue →</button>
+              <button type="button" class="btn btn-sm draft-copy" id="tool-skip">Skip for now</button>
+              <button type="button" class="btn btn-primary" id="tool-next">Continue →</button>
             </div>
           ` : ""}
         </div>
       </main>
     `;
+  }
+
+  function saveRunInsight(th, tool, run, root) {
+    const Store = window.JustStore;
+    const d = run.data;
+    const txt = (root.querySelector("#tool-insight-text")?.value || d.draftInsight || "").trim();
+    if (txt) {
+      const existingIns = th.insights.find(i => i.sourceRunId === run.id && i.text === txt);
+      if (!existingIns) {
+        th.insights.push({
+          id: Store.uid("ins"),
+          text: txt,
+          remindMe: !!d.draftRemind,
+          source: tool.title,
+          sourceRunId: run.id,
+          keywords: th.text.toLowerCase().split(/[^a-zа-я0-9]+/i).filter(w => w.length >= 3),
+          createdAt: new Date().toISOString()
+        });
+      } else {
+        existingIns.remindMe = !!d.draftRemind;
+      }
+      d.savedInsight = txt;
+      d.draftInsight = "";
+    }
+    return txt;
   }
 
   function bindRun(root, route) {
@@ -5801,6 +6630,15 @@ const MIC_ENABLED = false;
     const run = window.JustToolsCore.ensureRun(th, route.toolId, route.runId);
     const d = run.data;
     const total = tool.stepsCount + 1;
+
+    // Save & exit (header): keeps everything and returns home (appears under Pick up where you left off)
+    root.querySelector("#tool-save-exit")?.addEventListener("click", () => {
+      run.lastStep = Math.max(0, Math.min(route.step || 0, total - 1));
+      run.finished = false;
+      Store.save();
+      window.JustApp.go({ name: "home" });
+      Store.showToast("Saved", false);
+    });
 
     // Open earlier pass
     root.querySelectorAll("[data-open-earlier-run]").forEach(btn => {
@@ -5824,21 +6662,24 @@ const MIC_ENABLED = false;
     // Ranges
     root.querySelectorAll("[data-range-field]").forEach(el => {
       el.addEventListener("input", () => {
-        d[el.getAttribute("data-range-field")] = Number(el.value);
+        const f = el.getAttribute("data-range-field");
+        d[f] = Number(el.value);
+        if (f === "level") d.levelTouched = true;
+        if (f === "levelAfter") d.levelAfterTouched = true;
         Store.save();
         const strong = el.parentElement?.querySelector("strong");
-        if (strong) strong.textContent = el.getAttribute("data-range-field") === "levelAfter" ? "now: " + el.value + "%" : el.value + "%";
+        if (strong) strong.textContent = f === "levelAfter" ? "now: " + el.value + "%" : el.value + "%";
       });
     });
 
-    // Interactive Emotion Button Scales (Item 10)
+    // Interactive Emotion Button Scales
     UI.bindEmotionScales(root, (prefix, name, pct) => {
       d[prefix] = d[prefix] || {};
       d[prefix][name] = pct;
       Store.save();
     });
 
-    // List fields (disadvantages, advantages, supports, otherwise, unknown, knowList, assumingList)
+    // List fields
     root.querySelectorAll("[data-list-field]").forEach(el => {
       el.addEventListener("input", () => {
         const f = el.getAttribute("data-list-field");
@@ -5980,7 +6821,7 @@ const MIC_ENABLED = false;
       const key = "set_aside_time";
       const existing = st.tasks.find(t => t.sourceRunId === run.id && t.sourceKey === key);
       if (existing) {
-        Store.showToast("Already in to actually do", false);
+        Store.showToast("Already in " + LABEL_TODO, false);
         return;
       }
       Store.pushUndo("Added worry-time task");
@@ -6013,7 +6854,7 @@ const MIC_ENABLED = false;
       window.JustApp.go({ name: "fo_detail", id: th.id });
     });
 
-    // Final Insight step
+    // Final screen: keep in mind + What would you like to do now?
     root.querySelector("#tool-insight-text")?.addEventListener("input", (e) => {
       d.draftInsight = e.target.value;
       Store.save();
@@ -6022,49 +6863,35 @@ const MIC_ENABLED = false;
       d.draftRemind = e.target.checked;
       Store.save();
     });
-    root.querySelector("#tool-finish-btn")?.addEventListener("click", () => {
-      const txt = (root.querySelector("#tool-insight-text")?.value || d.draftInsight || "").trim();
-      if (txt) {
-        // Avoid duplicating exact same insight if re-saving the same run with unchanged text
-        const existingIns = th.insights.find(i => i.sourceRunId === run.id && i.text === txt);
-        if (!existingIns) {
-          th.insights.push({
-            id: Store.uid("ins"),
-            text: txt,
-            remindMe: !!d.draftRemind,
-            source: tool.title,
-            sourceRunId: run.id,
-            keywords: th.text.toLowerCase().split(/[^a-zа-я0-9]+/i).filter(w => w.length >= 3),
-            createdAt: new Date().toISOString()
-          });
-        } else {
-          existingIns.remindMe = !!d.draftRemind;
-        }
-        d.savedInsight = txt;
-        d.draftInsight = "";
+    root.querySelector("#tool-add-tasks-btn")?.addEventListener("click", () => {
+      saveRunInsight(th, tool, run, root);
+      const actions = conclusionActions(run, route.fromTaskId, true);
+      if (!actions.length) {
+        Store.showToast("Write a task or select an action first", false);
+        return;
       }
+      syncConclusionTasks(th, run, route.fromTaskId, true);
       run.finished = true;
       Store.save();
-      const created = false; // round 5: finishing never creates tasks automatically
       window.JustApp.go({ name: "fo_detail", id: th.id });
-      if (!created) Store.showToast(txt ? "Saved" : "Saved", false);
+    });
+    root.querySelector("#tool-finish-no-task-btn")?.addEventListener("click", () => {
+      saveRunInsight(th, tool, run, root);
+      run.finished = true;
+      Store.save();
+      window.JustApp.go({ name: "fo_detail", id: th.id });
+      Store.showToast("Saved", false);
     });
 
     // Step navigation
     function runRoute() { return { ...route, runId: run.id, returnStep: null }; }
     function navigateStep(nextStep) {
-      const current = route.step || 0;
-      if (nextStep > current) {
-      // round 5: navigation never creates tasks
-      }
       window.JustApp.go({ ...runRoute(), step: nextStep });
     }
 
-    // Item 2: Finish at ANY step -> jump to free-form conclusion/insight step
     root.querySelector("#tool-finish-early")?.addEventListener("click", () => {
       window.JustApp.go({ ...runRoute(), step: total - 1, returnStep: route.step || 0 });
     });
-
     root.querySelectorAll("[data-tool-jump]").forEach(btn => {
       btn.addEventListener("click", () => {
         navigateStep(Number(btn.getAttribute("data-tool-jump")));
@@ -6073,19 +6900,11 @@ const MIC_ENABLED = false;
     root.querySelector("#tool-prev")?.addEventListener("click", () => {
       window.JustApp.go({ ...runRoute(), step: Math.max(0, (route.step || 0) - 1) });
     });
-    root.querySelector("#tool-next")?.addEventListener("click", () => {
-      if (route.toolId === "solution" && (route.step || 0) === 0 && !run.data.optionsListed) {
-        run.data.optionsListed = true;
-        Store.save();
-        window.JustApp.render();
-        return;
-      }
-      navigateStep((route.step || 0) + 1);
+    root.querySelector("#tool-skip")?.addEventListener("click", () => {
+      navigateStep(Math.min(total - 1, (route.step || 0) + 1));
     });
-    root.querySelector("#sol-back-list")?.addEventListener("click", () => {
-      run.data.optionsListed = false;
-      Store.save();
-      window.JustApp.render();
+    root.querySelector("#tool-next")?.addEventListener("click", () => {
+      navigateStep(Math.min(total - 1, (route.step || 0) + 1));
     });
     root.querySelectorAll("[data-sol-open]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -6104,6 +6923,7 @@ const MIC_ENABLED = false;
       }
       return th.text;
     },
+    previewActions: (run, fromTaskId) => conclusionActions(run, fromTaskId, true),
     renderPicker: (...a) => window.JustToolsCore.renderPicker(...a),
     bindPicker: (...a) => window.JustToolsCore.bindPicker(...a),
     renderRun,
@@ -6124,36 +6944,41 @@ const MIC_ENABLED = false;
 
   // [screen name, text, source]
   const COPY = {
-    home: ["home", "Write anything, then drag it or use the move buttons below it", D],
     insights_list: ["insights", "Your accumulated understanding across thoughts", D],
-    unsorted: ["home — unsorted expanded", "Drag a thought to figure it out or to actually do, or use the links next to it", D],
-    fo_list: ["figure it out — list", "Tap a thought to open it", D],
-    fo_detail: ["figure it out — thought", "Write freely, or tap need help to choose a tool", D],
-    tool_picker: ["need help", "what would help you move forward?", P1 + "b_thoughts_fo.png"],
-    todo_list: ["to actually do — list", "Tap a task to open it, or choose a date in the calendar", D],
-    todo_date: ["to actually do — selected date", "Write an action to add it to the selected date", D],
-    todo_detail: ["to actually do — task", "Check the box when this task is done, or write down the result", D],
-    todo_stuck: ["to actually do — not done yet", "Choose one of the numbered options for this task", D],
+    linked_list: ["from thought to action", "Linked thoughts, keep in mind and tasks", D],
+    unsorted: ["home — unsorted expanded", "Drag a thought to a circle, or use the buttons under it", D],
+    fo_list: ["help me to figure it out — list", "Tap a thought to open it", D],
+    fo_detail: ["help me to figure it out — thought", "Write freely, or tap need help to choose a tool", D],
+    todo_list: ["I'm going to actually do it — list", "Tap a task to open it, or choose a date in the calendar", D],
+    todo_date: ["I'm going to actually do it — selected date", "Write an action to add it to the selected date", D],
+    todo_detail: ["I'm going to actually do it — task", "Check the box when this task is done, or write down the result", D],
+    todo_stuck: ["I'm going to actually do it — not done yet", "Choose one of the numbered options for this task", D],
     solution_0: ["looking for a solution — 1", "What options are available to you?", P2 + "group-04-1.png"],
-    solution_1: ["looking for a solution — 2", "What will you do?", P2 + "group-04-2.png"],
-    solution_2: ["looking for a solution — 3", "how did it go?", P2 + "group-04-2.png"],
+    solution_1: ["looking for a solution — 2", "Weigh your options and check the ones you'd like to try", D],
+    solution_2: ["looking for a solution — 3", "What will you do?", P2 + "group-04-2.png"],
+    solution_3: ["looking for a solution — 4", "how did it go?", P2 + "group-04-2.png"],
     worries_0: ["worries & fears — 1", "Describe what you fear might happen.", MVP],
-    worries_1: ["worries & fears — 2", "Write how you could prevent this or prepare for it, then check the actions you choose", D],
-    worries_2: ["worries & fears — 3", "How can you take care of yourself while you don't know what will happen?", "/workspace/just-materials/extracted-text/05_Brand_Design.txt"],
-    worries_3: ["worries & fears — 4", "what happened?", P2 + "group-03-2.png"],
+    worries_1: ["worries & fears — 2", "What made you think this might happen?", P2 + "group-03-1.png"],
+    worries_2: ["worries & fears — 3", "What would happen next if this came true?", P2 + "group-03-1.png"],
+    worries_3: ["worries & fears — 4", "Write how you could prevent this or prepare for it, then check the actions you choose", D],
+    worries_4: ["worries & fears — 5", "How can you take care of yourself while you don't know what will happen?", "/workspace/just-materials/extracted-text/05_Brand_Design.txt"],
+    worries_5: ["worries & fears — 6", "what happened?", P2 + "group-03-2.png"],
+    worries_6: ["worries & fears — 7", "still worried?", P2 + "group-03-2.png"],
     demands_0: ["demands on myself, others or life — 1", "Put your demand into words.", P2 + "group-05-1.png"],
     demands_1: ["demands on myself, others or life — 2", "How strongly do you believe it?", P2 + "group-05-1.png"],
     demands_2: ["demands on myself, others or life — 3", "How do you feel?", P2 + "group-05-1.png"],
     demands_3: ["demands on myself, others or life — 4", "Write the disadvantages and the advantages of holding this rule", D],
     demands_4: ["demands on myself, others or life — 5", "Where did this rule come from?", P2 + "group-05-1.png"],
-    demands_5: ["demands on myself, others or life — 6", "Rephrase your demand as a preference.", MVP],
-    demands_6: ["demands on myself, others or life — 7", "Write what you can reasonably expect", D],
-    demands_7: ["demands on myself, others or life — 8", "How strongly do you believe it now?", P2 + "group-05-2.png"],
+    demands_5: ["demands on myself, others or life — 6", "Does this rule apply to everyone? Why?", P2 + "group-05-1.png"],
+    demands_6: ["demands on myself, others or life — 7", "Rephrase your demand as a preference.", MVP],
+    demands_7: ["demands on myself, others or life — 8", "Write what you can reasonably expect", D],
+    demands_8: ["demands on myself, others or life — 9", "How strongly do you believe it now?", P2 + "group-05-2.png"],
+    demands_9: ["demands on myself, others or life — 10", "How do you feel now?", P2 + "group-05-2.png"],
     upset_0: ["upset about something that happened — 1", "What happened?", P2 + "group-06-1.png"],
     upset_1: ["upset about something that happened — 2", "How did you feel?", P2 + "group-06-1.png"],
     upset_2: ["upset about something that happened — 3", "What went through your mind when this happened?", P2 + "group-06-1.png"],
-    upset_3: ["upset about something that happened — 4", "What evidence supports this thought?", P2 + "group-06-1.png"],
-    upset_4: ["upset about something that happened — 5", "What evidence suggests otherwise?", P2 + "group-06-1.png"],
+    upset_3: ["upset about something that happened — 4", "What evidence supports this thought or suggests otherwise?", D],
+    upset_4: ["upset about something that happened — 5", "What do you still not know?", P2 + "group-06-1.png"],
     upset_5: ["upset about something that happened — 6", "What seems like a realistic way of looking at it now?", P2 + "group-06-1.png"],
     upset_6: ["upset about something that happened — 7", "How do you feel now?", P2 + "group-06-2.png"],
     insight: ["all tools — final insight", "Would you like to sum it up with an insight?", P2 + "group-06-2.png"],
@@ -6288,7 +7113,7 @@ const MIC_ENABLED = false;
     const step = route.step || 0;
     const key = route.toolId + "_" + step;
     switch (key) {
-      case "solution_0":
+      case "solution_1":
         return { anchor: "sol_opts_", table: {
           first: "#",
           headers: ["pros", "cons"],
@@ -6298,32 +7123,41 @@ const MIC_ENABLED = false;
           })),
           wideFirst: true
         }};
-      case "worries_0":
-        return { anchor: "wor_ka_", table: parallel([["what i know", d.knowList || d.know], ["what i'm assuming", d.assumingList || d.assuming]]) };
       case "worries_1":
+        return { anchor: "wor_ka_", table: parallel([["what i know", d.knowList || d.know], ["what i'm assuming", d.assumingList || d.assuming]]) };
+      case "worries_3":
         return { anchor: "wor_plan_", table: parallel([
           ["What could you do to prevent this from happening?", (d.prevention || []).filter(a => a.text && a.text.trim()).map(a => a.text + (a.selected ? " ✓" : ""))],
           ["What could you do to prepare in case it happens?", (d.preparation || []).filter(a => a.text && a.text.trim()).map(a => a.text + (a.selected ? " ✓" : ""))]
         ]) };
-      case "worries_3":
+      case "worries_5":
         return { anchor: "wor_ret_", table: parallel([["your prediction", d.prediction], ["what happened? / actual outcome", d.outcome]]) };
       case "demands_3":
         return { anchor: "dem_da_", table: parallel([
           ["What are the disadvantages of holding this rule?", d.disadvantages],
           ["What are the advantages?", d.advantages]
         ]) };
-      case "demands_7":
+      case "demands_8":
         return { anchor: "dem_cmp_", table: {
           first: "#", headers: ["before", "now"],
           rows: [
             { head: "1", cells: [d.rule || "", d.preference || d.realistic || ""] },
-            { head: "2", cells: ["conviction: " + Number(d.level || 0) + "%", "conviction: " + Number(d.levelAfter || 0) + "%"] },
-            { head: "3", cells: [emotions(d.feelings), emotions(d.feelingsAfter)] }
+            { head: "2", cells: ["conviction: " + Number(d.level || 0) + "%", "conviction: " + Number(d.levelAfter || 0) + "%"] }
           ]
         }};
+      case "demands_9":
+        return { anchor: "dem_emo_cmp_", table: {
+          first: "#", headers: ["before", "now"],
+          rows: [{ head: "1", cells: [emotions(d.feelings), emotions(d.feelingsAfter)] }]
+        }};
       case "upset_3":
-      case "upset_4":
         return { anchor: "ups_ev_", table: parallel([
+          ["What evidence supports this thought?", d.supports],
+          ["What evidence suggests otherwise?", d.otherwise],
+          ["What do you still not know?", d.unknown]
+        ]) };
+      case "upset_4":
+        return { anchor: "ups_unk_", table: parallel([
           ["What evidence supports this thought?", d.supports],
           ["What evidence suggests otherwise?", d.otherwise],
           ["What do you still not know?", d.unknown]
@@ -6415,7 +7249,7 @@ const MIC_ENABLED = false;
 
   function primaryFor(route, root) {
     let selectors = [];
-    if (route.name === "tool_run") selectors = ["#tool-next", "#tool-finish-btn"];
+    if (route.name === "tool_run") selectors = ["#tool-next"];
     else if (route.name === "fo_detail") selectors = ["#fo-save-task", "#fo-need-help"];
     else if (route.name === "todo_list") selectors = ["#cal-save-task"];
     else if (route.name === "todo_detail") selectors = ["#stuck-add-step", "#stuck-reschedule-save", "#stuck-letgo-confirm", "#todo-send-to-fo", "#hdg-save-attempt"];
@@ -6494,7 +7328,7 @@ const MIC_ENABLED = false;
       primary = null;
     }
 
-    if (!primary && route.name !== "fo_detail") {
+    if (!primary && route.name !== "fo_detail" && route.name !== "what_would_help" && route.name !== "linked_list" && !(route.name === "tool_run" && root.querySelector("#tool-what-now"))) {
       const back = root.querySelector(".screen-header [data-nav]");
       if (back) {
         primary = document.createElement("button");
@@ -6507,13 +7341,26 @@ const MIC_ENABLED = false;
 
     if (primary) {
       const bar = document.createElement("div");
-      bar.className = "primary-bar";
-      const prev = route.name === "tool_run" ? root.querySelector("#tool-prev") : null;
-      const finishEarly = route.name === "tool_run" ? root.querySelector("#tool-finish-early") : null;
-      if (prev) bar.appendChild(prev);
-      if (finishEarly) bar.appendChild(finishEarly);
-      primary.classList.add("btn-primary", "primary-action");
-      bar.appendChild(primary);
+      bar.className = route.name === "tool_run" ? "primary-bar primary-bar-tool" : "primary-bar";
+      if (route.name === "tool_run") {
+        const prev = root.querySelector("#tool-prev") || root.querySelector('main [data-nav^="fo_detail:"]');
+        const finishEarly = root.querySelector("#tool-finish-early");
+        const skip = root.querySelector("#tool-skip");
+        const subRow = document.createElement("div");
+        subRow.className = "primary-bar-sub";
+        if (prev) subRow.appendChild(prev);
+        if (finishEarly) subRow.appendChild(finishEarly);
+        bar.appendChild(subRow);
+        const mainRow = document.createElement("div");
+        mainRow.className = "primary-bar-main";
+        if (skip) mainRow.appendChild(skip);
+        primary.classList.add("btn-primary", "primary-action");
+        mainRow.appendChild(primary);
+        bar.appendChild(mainRow);
+      } else {
+        primary.classList.add("btn-primary", "primary-action");
+        bar.appendChild(primary);
+      }
       root.appendChild(bar);
       document.body.classList.add("has-primary-bar");
     } else {
@@ -6521,7 +7368,9 @@ const MIC_ENABLED = false;
     }
 
     root.querySelectorAll("button.btn").forEach(b => {
-      if (b !== primary) b.classList.add("text-action");
+      if (b !== primary && b.id !== "home-continue-btn" && b.id !== "tool-add-tasks-btn" && b.id !== "tool-finish-no-task-btn" && b.id !== "tool-skip") {
+        b.classList.add("text-action");
+      }
     });
     measureBars();
   }
@@ -6578,6 +7427,7 @@ const MIC_ENABLED = false;
       const v = params.get("view");
       if (v === "fo") return { name: "fo_list" };
       if (v === "insights") return { name: "insights_list" };
+      if (v === "linked") return { name: "linked_list" };
       if (v === "fo_detail") return { name: "fo_detail", id: params.get("id") || "th_genie" };
       if (v === "todo") return { name: "todo_list" };
       if (v === "todo_stuck") return { name: "todo_detail", id: params.get("id") || "tk_job" };
@@ -6598,6 +7448,8 @@ const MIC_ENABLED = false;
     if (!token || token === "home") return { name: "home" };
     if (token === "fo_list") return { name: "fo_list" };
     if (token === "insights_list") return { name: "insights_list" };
+    if (token === "linked_list") return { name: "linked_list" };
+    if (token === "what_would_help") return { name: "what_would_help" };
     if (token === "todo_list") return { name: "todo_list" };
     if (token.startsWith("fo_detail:")) return { name: "fo_detail", id: token.slice(10) };
     if (token.startsWith("todo_detail:")) return { name: "todo_detail", id: token.slice(12) };
@@ -6644,6 +7496,8 @@ const MIC_ENABLED = false;
 
     let html = "";
     if (route.name === "home") html = window.JustHome.render();
+    else if (route.name === "what_would_help") html = window.JustHome.renderWhatWouldHelp();
+    else if (route.name === "linked_list") html = window.JustHome.renderLinkedList();
     else if (route.name === "fo_list") html = window.JustFigure.renderList();
     else if (route.name === "insights_list") html = window.JustFigure.renderInsightsList();
     else if (route.name === "fo_detail") html = window.JustFigure.renderDetail(route.id);
@@ -6691,6 +7545,8 @@ const MIC_ENABLED = false;
 
     // Bind screen-specific interactions
     if (route.name === "home") window.JustHome.bind(root);
+    else if (route.name === "what_would_help") window.JustHome.bindWhatWouldHelp(root);
+    else if (route.name === "linked_list") window.JustHome.bindLinkedList(root);
     else if (route.name === "fo_list") window.JustFigure.bindList(root);
     else if (route.name === "insights_list") window.JustFigure.bindInsightsList(root);
     else if (route.name === "fo_detail") window.JustFigure.bindDetail(root, route.id);
